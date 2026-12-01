@@ -1,0 +1,117 @@
+{
+  "model": "/home/g/Projects/LeafVision/model/artifacts/best_model.pth",
+  "architecture": "mobilenet_v3_small",
+  "checkpoint_epoch": 13,
+  "num_classes": 48,
+  "num_test_images": 663,
+  "metrics": {
+    "accuracy": 0.9351432880844646,
+    "macro_precision": 0.9457725724907124,
+    "macro_recall": 0.9305957702750466,
+    "macro_f1": 0.9331142399655249,
+    "weighted_f1": 0.9339303227298845,
+    "mean_confidence": 0.941100444279465
+  },
+  "top_confusions": [
+    {
+      "actual": "Badipala",
+      "predicted": "Jackfruit",
+      "count": 3
+    },
+    {
+      "actual": "Amla",
+      "predicted": "Curry",
+      "count": 2
+    },
+    {
+      "actual": "Eucalyptus",
+      "predicted": "Bamboo",
+      "count": 2
+    },
+    {
+      "actual": "Lemon",
+      "predicted": "Guava",
+      "count": 2
+    },
+    {
+      "actual": "Aloevera",
+      "predicted": "Bamboo",
+      "count": 1
+    },
+    {
+      "actual": "Amla",
+      "predicted": "Henna",
+      "count": 1
+    },
+    {
+      "actual": "Amla",
+      "predicted": "Marigold",
+      "count": 1
+    },
+    {
+      "actual": "Amruthaballi",
+      "predicted": "Bhrami",
+      "count": 1
+    },
+    {
+      "actual": "Amruthaballi",
+      "predicted": "Malabar_Spinach",
+      "count": 1
+    },
+    {
+      "actual": "Badipala",
+      "predicted": "Astma_weed",
+      "count": 1
+    },
+    {
+      "actual": "Balloon_Vine",
+      "predicted": "Marigold",
+      "count": 1
+    },
+    {
+      "actual": "Bamboo",
+      "predicted": "Ginger",
+      "count": 1
+    },
+    {
+      "actual": "Bhrami",
+      "predicted": "Doddpathre",
+      "count": 1
+    },
+    {
+      "actual": "Catharanthus",
+      "predicted": "Nelavembu",
+      "count": 1
+    },
+    {
+      "actual": "Coriender",
+      "predicted": "Bhrami",
+      "count": 1
+    },
+    {
+      "actual": "Curry",
+      "predicted": "Common rue(naagdalli)",
+      "count": 1
+    },
+    {
+      "actual": "Curry",
+      "predicted": "Nelavembu",
+      "count": 1
+    },
+    {
+      "actual": "Curry",
+      "predicted": "Rose",
+      "count": 1
+    },
+    {
+      "actual": "Doddpathre",
+      "predicted": "Mint",
+      "count": 1
+    },
+    {
+      "actual": "Ekka",
+      "predicted": "Jackfruit",
+      "count": 1
+    }
+  ]
+}

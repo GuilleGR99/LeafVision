@@ -60,6 +60,34 @@ Proyecto en desarrollo.
 
 Los detalles de implementación, configuración del entorno y ejecución se incorporarán conforme avance el desarrollo.
 
+### Server
+
+Los siguientes comandos deben ejecutarse desde el directorio raíz del
+proyecto.
+
+``` bash
+uv sync
+```
+Instala las dependencias definidas en `pyproject.toml` y sincroniza el
+entorno virtual con las versiones fijadas en `uv.lock`.
+
+``` bash
+uv run python -m server.server --port 5001
+```
+
+Inicia el servidor TCP de LeafVision en `127.0.0.1`, puerto `5001`.
+Carga el modelo de clasificación y queda a la espera de solicitudes de
+imágenes enviadas por el cliente.
+
+``` bash
+uv run python server/test/request_test.py
+```
+
+Ejecuta un cliente TCP de pruebas que envía una imagen al servidor y
+recibe la respuesta JSON con el resultado de la clasificación. Requiere
+que el servidor esté previamente iniciado.
+
+
 ## Equipo
 
 - Alberto Noval

@@ -3,7 +3,7 @@ import socket
 import struct
 from pathlib import Path
 
-IMAGE_PATH = Path("test_images/leaf.jpg")
+IMAGE_PATH = Path("./test_images/leaf.jpg")
 HOST = "127.0.0.1"
 PORT = 5001
 

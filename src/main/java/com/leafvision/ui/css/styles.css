@@ -1,0 +1,652 @@
+/* LeafVision - estilos de la interfaz */
+
+.root {
+    -lv-dark: #0f4c41;
+    -lv-green: #2f8a4f;
+    -lv-green-hover: #26763f;
+    -lv-green-light: #e3f4e6;
+    -lv-active: #3a9a68;
+    -lv-text: #1d2a23;
+    -lv-muted: #5d6a63;
+    -lv-border: #e3e9e5;
+    -lv-red: #e0373a;
+    -lv-red-light: #fdeceb;
+    -lv-amber: #b26a00;
+    -lv-amber-light: #fff3d1;
+
+    -fx-font-size: 14px;
+    -fx-text-fill: -lv-text;
+    -fx-background-color: #f4f8f5;
+}
+
+.label {
+    -fx-text-fill: -lv-text;
+}
+
+.icon {
+    -fx-stroke: -lv-text;
+}
+
+/* ---------- Logotipo ---------- */
+
+.logo-leaf {
+    -fx-fill: linear-gradient(to top right, #5fae3e, #b9e36d);
+}
+
+.logo-vein {
+    -fx-stroke: rgba(255, 255, 255, 0.85);
+}
+
+.deco-leaf {
+    -fx-fill: #a8d8a6;
+}
+
+.deco-vein {
+    -fx-stroke: #f4f8f5;
+}
+
+/* ---------- Menu lateral ---------- */
+
+.sidebar {
+    -fx-background-color: -lv-dark;
+    -fx-padding: 26 14 24 14;
+    -fx-pref-width: 220;
+    -fx-min-width: 220;
+}
+
+.brand {
+    -fx-padding: 0 0 0 8;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #cfe3dc;
+    -fx-font-size: 11px;
+}
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 14;
+    -fx-padding: 9 14 9 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.menu-button .icon {
+    -fx-stroke: white;
+}
+
+.menu-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.menu-button.active {
+    -fx-background-color: -lv-active;
+}
+
+.menu-button:focused {
+    -fx-background-insets: 0;
+}
+
+/* ---------- Area de contenido ---------- */
+
+.content-area {
+    -fx-background-color: linear-gradient(to bottom, #f6faf7, #eef5f0);
+}
+
+.page {
+    -fx-padding: 22 30 28 30;
+}
+
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.page-scroll {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
+.page-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: -lv-muted;
+    -fx-font-size: 14px;
+}
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: -lv-border;
+    -fx-border-radius: 14;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(16, 60, 40, 0.08), 18, 0, 0, 4);
+}
+
+.card-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.muted {
+    -fx-text-fill: -lv-muted;
+    -fx-font-size: 13px;
+}
+
+.hint {
+    -fx-text-fill: #8a958f;
+    -fx-font-size: 12px;
+}
+
+.back-button {
+    -fx-background-color: transparent;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -lv-text;
+    -fx-graphic-text-gap: 12;
+    -fx-padding: 4 8 4 0;
+    -fx-cursor: hand;
+}
+
+.back-button .icon {
+    -fx-stroke: -lv-text;
+}
+
+.back-button:hover {
+    -fx-text-fill: -lv-green;
+}
+
+.back-button:hover .icon {
+    -fx-stroke: -lv-green;
+}
+
+.image-placeholder {
+    -fx-background-color: linear-gradient(to bottom right, #e5f3e3, #c9e5c6);
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 18 10 18;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-graphic-text-gap: 10;
+    -fx-cursor: hand;
+}
+
+.btn-large {
+    -fx-font-size: 17px;
+    -fx-padding: 12 18 12 18;
+}
+
+.btn-primary {
+    -fx-background-color: -lv-green;
+    -fx-text-fill: white;
+}
+
+.btn-primary .icon {
+    -fx-stroke: white;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -lv-green-hover;
+}
+
+.btn-secondary {
+    -fx-background-color: white;
+    -fx-border-color: #c9d2cc;
+    -fx-text-fill: -lv-text;
+}
+
+.btn-secondary .icon {
+    -fx-stroke: -lv-text;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #f2f6f3;
+}
+
+.btn-primary-outline {
+    -fx-background-color: white;
+    -fx-border-color: -lv-green;
+    -fx-border-width: 1.5;
+    -fx-text-fill: -lv-green;
+}
+
+.btn-primary-outline .icon {
+    -fx-stroke: -lv-green;
+}
+
+.btn-primary-outline:hover {
+    -fx-background-color: -lv-green-light;
+}
+
+.btn-danger-outline {
+    -fx-background-color: white;
+    -fx-border-color: -lv-red;
+    -fx-border-width: 1.5;
+    -fx-text-fill: -lv-red;
+}
+
+.btn-danger-outline .icon {
+    -fx-stroke: -lv-red;
+}
+
+.btn-danger-outline:hover {
+    -fx-background-color: -lv-red-light;
+}
+
+.btn-light {
+    -fx-background-color: white;
+    -fx-text-fill: -lv-dark;
+}
+
+.btn-light .icon {
+    -fx-stroke: -lv-dark;
+}
+
+.btn-light:hover {
+    -fx-background-color: #e9f5ec;
+}
+
+.btn:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* ---------- Etiquetas de confianza y estado ---------- */
+
+.pill {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 14 5 14;
+    -fx-background-radius: 20;
+}
+
+.pill-success {
+    -fx-background-color: #d9f2d6;
+    -fx-text-fill: #1f6f2f;
+}
+
+.pill-warning {
+    -fx-background-color: -lv-amber-light;
+    -fx-text-fill: #8a5300;
+}
+
+.badge-success {
+    -fx-text-fill: #1f7a35;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.badge-warning {
+    -fx-text-fill: -lv-amber;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.success-icon .icon {
+    -fx-stroke: #1f9a3e;
+}
+
+.warning-icon .icon {
+    -fx-stroke: #e69500;
+}
+
+.error-icon .icon {
+    -fx-stroke: -lv-red;
+}
+
+.info-icon .icon {
+    -fx-stroke: -lv-text;
+}
+
+.chevron .icon {
+    -fx-stroke: -lv-text;
+}
+
+/* ---------- Inicio de sesion y registro ---------- */
+
+.auth-side {
+    -fx-background-color: linear-gradient(to bottom right, #0f4c41, #16624f);
+    -fx-padding: 40;
+}
+
+.auth-brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.auth-brand-subtitle {
+    -fx-text-fill: #bfe3a8;
+    -fx-font-size: 16px;
+}
+
+.auth-brand-text {
+    -fx-text-fill: #d5e6df;
+    -fx-font-size: 14px;
+}
+
+.auth-main {
+    -fx-background-color: linear-gradient(to bottom, #f6faf7, #eef5f0);
+    -fx-padding: 30;
+}
+
+.auth-card {
+    -fx-padding: 32;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.text-field,
+.password-field {
+    -fx-background-color: white;
+    -fx-border-color: #cfd8d2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: -lv-green;
+    -fx-border-width: 1.5;
+}
+
+.form-error {
+    -fx-text-fill: #b3261e;
+    -fx-background-color: -lv-red-light;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 13px;
+}
+
+.form-success {
+    -fx-text-fill: #1f6f2f;
+    -fx-background-color: -lv-green-light;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 13px;
+}
+
+.auth-footer .label {
+    -fx-text-fill: -lv-muted;
+}
+
+.hyperlink {
+    -fx-text-fill: -lv-green;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.hyperlink:visited {
+    -fx-text-fill: -lv-green;
+}
+
+/* ---------- Inicio ---------- */
+
+.hero {
+    -fx-background-color: linear-gradient(to right, #145b4b, #2f8a4f);
+    -fx-background-radius: 14;
+    -fx-padding: 26 30 26 30;
+}
+
+.hero-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.hero-text {
+    -fx-text-fill: #dcefe4;
+    -fx-font-size: 14px;
+}
+
+.stat-card {
+    -fx-padding: 16 20 16 20;
+}
+
+.stat-icon .icon {
+    -fx-stroke: -lv-green;
+}
+
+.stat-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.stat-box {
+    -fx-background-color: #f3f8f4;
+    -fx-background-radius: 10;
+    -fx-padding: 16 18 16 18;
+}
+
+/* ---------- Analizar ---------- */
+
+.drop-zone {
+    -fx-background-color: #f7fbf8;
+    -fx-border-color: #a9cdb3;
+    -fx-border-style: segments(8, 6);
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 30;
+}
+
+.drop-zone.drag-over {
+    -fx-background-color: -lv-green-light;
+    -fx-border-color: -lv-green;
+}
+
+.drop-icon .icon {
+    -fx-stroke: -lv-green;
+}
+
+.drop-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.preview-name {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.info-line .label {
+    -fx-text-fill: -lv-muted;
+}
+
+.info-line .icon {
+    -fx-stroke: -lv-muted;
+}
+
+/* ---------- Carga ---------- */
+
+.loading-indicator {
+    -fx-progress-color: -lv-green;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -lv-green;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+    -fx-padding: 3;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #e1ebe4;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+}
+
+.progress-label {
+    -fx-font-weight: bold;
+    -fx-min-width: 42;
+}
+
+/* ---------- Resultado ---------- */
+
+.result-name {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.scientific {
+    -fx-font-size: 17px;
+    -fx-font-style: italic;
+    -fx-text-fill: #3d4a43;
+}
+
+.description {
+    -fx-font-size: 15px;
+    -fx-line-spacing: 3;
+}
+
+/* ---------- Error ---------- */
+
+.error-card {
+    -fx-background-color: #fdf0f0;
+    -fx-border-color: #f6d3d3;
+    -fx-padding: 34 28 30 28;
+}
+
+.error-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.error-text {
+    -fx-text-fill: #4a3a3a;
+}
+
+.error-details {
+    -fx-font-family: "Menlo", "Consolas", monospace;
+    -fx-font-size: 12px;
+    -fx-text-fill: #8a2a24;
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+}
+
+/* ---------- Historial ---------- */
+
+.history-header {
+    -fx-background-color: #eef1ef;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16 10 16;
+}
+
+.history-header-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.history-row {
+    -fx-padding: 10 16 10 16;
+    -fx-border-color: transparent transparent -lv-border transparent;
+    -fx-cursor: hand;
+}
+
+.history-row:hover {
+    -fx-background-color: #f4f9f5;
+}
+
+.history-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.scientific-small {
+    -fx-font-style: italic;
+    -fx-font-size: 13px;
+    -fx-text-fill: #3d4a43;
+}
+
+.history-date {
+    -fx-font-size: 14px;
+}
+
+.empty-icon .icon {
+    -fx-stroke: #9db8a6;
+}
+
+/* ---------- Detalle ---------- */
+
+.detail-name {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.scientific-large {
+    -fx-font-size: 18px;
+    -fx-font-style: italic;
+    -fx-text-fill: #3d4a43;
+}
+
+.detail-row {
+    -fx-padding: 8 0 8 0;
+    -fx-border-color: transparent transparent -lv-border transparent;
+}
+
+.detail-row .label {
+    -fx-font-size: 15px;
+}
+
+/* ---------- Perfil ---------- */
+
+.avatar {
+    -fx-background-color: -lv-active;
+    -fx-background-radius: 40;
+    -fx-min-width: 76;
+    -fx-min-height: 76;
+    -fx-max-width: 76;
+    -fx-max-height: 76;
+}
+
+.avatar-text {
+    -fx-text-fill: white;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Barras de desplazamiento ---------- */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #c6d3ca;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-shape: "";
+}

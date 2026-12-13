@@ -1,0 +1,30 @@
+
+flowchart TD
+    A([Inicio]) --> B[Usuario inicia identificación]
+    B --> C[Mostrar indicador de carga]
+    C --> D[Establecer conexión TCP]
+    D --> E{¿Conexión establecida?}
+
+    E -- No --> X[Ocultar indicador y mostrar error]
+    E -- Sí --> F[Enviar imagen al servidor]
+    F --> G[Recibir imagen y ejecutar inferencia]
+    G --> H{¿Procesamiento correcto?}
+
+    H -- No --> Y[Recibir error de procesamiento]
+    H -- Sí --> I{¿Confianza suficiente?}
+
+    I -- No --> J[Informar de identificación fallida]
+    I -- Sí --> K[Recibir datos de identificación]
+
+    K --> L[Ocultar indicador de carga]
+    L --> M[Mostrar resultado al usuario]
+    M --> N[Guardar análisis en MySQL]
+    N --> O{¿Persistencia correcta?}
+
+    O -- Sí --> P([Identificación completada])
+    O -- No --> Q[Notificar fallo de almacenamiento]
+    Q --> P
+
+    J --> R([Fin sin almacenar análisis])
+    X --> R
+    Y --> L

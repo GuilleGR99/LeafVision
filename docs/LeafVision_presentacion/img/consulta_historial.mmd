@@ -1,0 +1,22 @@
+
+sequenceDiagram
+    actor U as Usuario
+    participant J as Aplicación Java
+    participant DB as MySQL
+
+    U->>J: Acceder al historial
+    J->>J: Obtener identificador del usuario autenticado
+    J->>DB: Consultar análisis del usuario
+    DB->>DB: Filtrar por identificador de usuario
+
+    alt Existen registros
+        DB-->>J: Devolver lista de análisis
+        J->>J: Procesar resultados
+        J-->>U: Mostrar listado de identificaciones
+    else Historial vacío
+        DB-->>J: Devolver lista vacía
+        J-->>U: Mostrar mensaje de historial vacío
+    else Error de consulta
+        DB-->>J: Devolver error
+        J-->>U: Mostrar mensaje de error
+    end

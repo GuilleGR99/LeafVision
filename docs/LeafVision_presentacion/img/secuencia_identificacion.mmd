@@ -1,0 +1,27 @@
+
+sequenceDiagram
+    actor U as Usuario
+    participant J as Aplicación Java
+    participant P as Servidor Python
+    participant DB as Base de datos MySQL
+
+    U->>J: Seleccionar imagen
+    J->>J: Validar formato y tamaño
+    J->>P: Establecer conexión TCP
+    J->>P: Enviar longitud y bytes de imagen
+    P->>P: Validar y preparar imagen
+    P->>P: Ejecutar inferencia
+
+    alt Identificación satisfactoria
+        P-->>J: Respuesta JSON (success = true)
+        J->>J: Interpretar resultado
+        J->>DB: Guardar identificación
+        DB-->>J: Confirmación de almacenamiento
+        J-->>U: Mostrar resultado
+    else Identificación no satisfactoria
+        P-->>J: Respuesta JSON (success = false)
+        J->>J: Interpretar error
+        J-->>U: Mostrar mensaje correspondiente
+    end
+
+    J->>P: Cerrar conexión TCP

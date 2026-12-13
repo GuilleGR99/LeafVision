@@ -1,0 +1,25 @@
+
+flowchart TD
+    A((Inicio)) --> B["Iniciar aplicación Java"]
+    B --> C["Iniciar servicio MySQL"]
+    C --> D{"¿MySQL disponible?"}
+
+    D -- No --> E["Mostrar mensaje de error"]
+    E --> F["Finalizar aplicación"]
+    F --> Z((Fin))
+
+    D -- Sí --> G["Iniciar servidor Python"]
+    G --> H["Cargar modelo .pth"]
+    H --> I{"¿Servidor Python disponible?"}
+
+    I -- No --> E
+    I -- Sí --> J["Mostrar interfaz principal"]
+
+    J --> K["Utilizar LeafVision"]
+    K --> L{"¿Cerrar aplicación?"}
+
+    L -- No --> K
+    L -- Sí --> M["Detener servidor Python"]
+    M --> N["Detener servicio MySQL"]
+    N --> O["Finalizar aplicación"]
+    O --> Z

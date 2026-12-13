@@ -1,0 +1,33 @@
+
+sequenceDiagram
+    actor U as Usuario
+    participant A as Aplicación Java
+    participant F as Sistema de archivos
+
+    U->>A: Acceder a identificación
+    U->>A: Seleccionar cargar imagen
+    A->>F: Abrir explorador de archivos
+    F-->>U: Mostrar archivos disponibles
+    U->>F: Seleccionar imagen
+    F-->>A: Devolver archivo seleccionado
+
+    loop Mientras la selección no sea válida
+        A->>A: Validar formato y tamaño
+        alt Formato no soportado
+            A-->>U: Mostrar error de formato
+        else Tamaño superior a 10 MB
+            A-->>U: Mostrar error de tamaño
+        else Error de lectura
+            A-->>U: Mostrar error de carga
+        end
+        U->>A: Solicitar nueva selección
+        A->>F: Abrir explorador de archivos
+        F-->>U: Mostrar archivos disponibles
+        U->>F: Seleccionar otra imagen
+        F-->>A: Devolver archivo seleccionado
+    end
+
+    A->>A: Cargar imagen
+    A-->>U: Mostrar vista previa
+    U->>A: Confirmar imagen
+    A-->>U: Imagen disponible para identificación

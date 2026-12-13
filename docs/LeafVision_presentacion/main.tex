@@ -1,0 +1,622 @@
+
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ------------------------------------------------
+% PAQUETES
+% ------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+% ------------------------------------------------
+% TEMA Y COLORES
+% ------------------------------------------------
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{LeafGreen}{HTML}{397D54}
+\definecolor{DarkGreen}{HTML}{24543A}
+\definecolor{LightGreen}{HTML}{E8F1EB}
+
+\setbeamercolor{structure}{fg=LeafGreen}
+\setbeamercolor{palette primary}{bg=DarkGreen,fg=white}
+\setbeamercolor{palette secondary}{bg=LeafGreen,fg=white}
+\setbeamercolor{palette tertiary}{bg=DarkGreen,fg=white}
+\setbeamercolor{frametitle}{bg=LightGreen,fg=DarkGreen}
+\setbeamercolor{title}{fg=DarkGreen}
+
+\setbeamercolor{block title}{bg=LeafGreen,fg=white}
+\setbeamercolor{block body}{bg=LightGreen,fg=black}
+
+% Adaptar los bloques de aviso a la paleta del proyecto
+\setbeamercolor{alertblock title}{bg=DarkGreen,fg=white}
+\setbeamercolor{alertblock body}{bg=LightGreen,fg=black}
+
+\setbeamercolor{exampleblock title}{bg=DarkGreen,fg=white}
+\setbeamercolor{exampleblock body}{bg=LightGreen,fg=black}
+
+% ------------------------------------------------
+% CONFIGURACIÓN GENERAL
+% ------------------------------------------------
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\setbeamertemplate{itemize item}
+{\color{LeafGreen}\raise0.2ex\hbox{\small$\blacktriangleright$}}
+
+\setbeamertemplate{itemize subitem}
+{\color{LeafGreen}\raise0.2ex\hbox{\tiny$\bullet$}}
+
+% ------------------------------------------------
+% INFORMACIÓN DE LA PRESENTACIÓN
+% ------------------------------------------------
+
+\title{LeafVision}
+
+\subtitle{
+    Aplicación de escritorio para la identificación
+    de especies vegetales mediante visión artificial
+}
+
+\author{
+    Alberto Noval \and
+    Cayetano Biehler Pollaci \and
+    Guillermo García Rodríguez \and
+    Juan Piza
+}
+
+\institute{
+    Grado en Ingeniería Informática\\
+    Proyecto de Informática I
+}
+
+\date{18 de diciembre de 2026}
+
+% ------------------------------------------------
+% DOCUMENTO
+% ------------------------------------------------
+
+\begin{document}
+
+% ------------------------------------------------
+% 1. PORTADA
+% ------------------------------------------------
+
+\begin{frame}[plain]
+
+    \begin{center}
+
+        \vspace{0.8cm}
+
+        {\color{DarkGreen}\Huge\bfseries LeafVision}
+
+        \vspace{0.5cm}
+
+        {\color{LeafGreen}\Large
+        Aplicación de escritorio para la identificación
+        de especies vegetales mediante visión artificial
+        }
+
+        \vspace{0.8cm}
+
+        {\color{DarkGreen}\Large\bfseries
+        Proyecto de Informática I
+        }
+
+        \vspace{0.5cm}
+
+        {\large Grado en Ingeniería Informática}
+
+        \vspace{0.8cm}
+
+        \begin{minipage}{0.85\textwidth}
+            \centering
+            \normalsize
+
+            Alberto Noval \qquad
+            Cayetano Biehler Pollaci
+
+            \vspace{0.2cm}
+
+            Guillermo García Rodríguez \qquad
+            Juan Piza
+
+        \end{minipage}
+
+        \vfill
+
+        {\small \insertdate}
+
+    \end{center}
+
+\end{frame}
+
+% ------------------------------------------------
+% 2. CONTEXTO Y OBJETIVO
+% ------------------------------------------------
+
+\begin{frame}{Contexto y objetivo}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.58\textwidth}
+
+            \begin{block}{El problema}
+                \begin{itemize}
+                    \item Los inventarios y censos de vegetación
+                    requieren identificar numerosas especies.
+
+                    \item La identificación tradicional puede ser
+                    laboriosa y requiere conocimientos botánicos.
+                \end{itemize}
+            \end{block}
+
+            \begin{block}{La oportunidad}
+                La visión artificial permite automatizar
+                parcialmente el reconocimiento de especies
+                vegetales a partir de imágenes.
+            \end{block}
+
+        \end{column}
+
+        \begin{column}{0.38\textwidth}
+
+            \begin{exampleblock}{Objetivo principal}
+                Desarrollar una aplicación de escritorio capaz
+                de identificar especies vegetales mediante
+                técnicas de visión artificial.
+
+                \vspace{0.3cm}
+
+                \centering
+                \textbf{
+                    Una herramienta de apoyo para la
+                    gestión y conservación medioambiental.
+                }
+            \end{exampleblock}
+
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+% ------------------------------------------------
+% 3. SOLUCIÓN Y ARQUITECTURA
+% ------------------------------------------------
+
+\begin{frame}{Solución propuesta y arquitectura general}
+
+    \centering
+
+    \begin{columns}[c,onlytextwidth]
+
+        % Servidor Python
+        \begin{column}{0.29\textwidth}
+
+            \begin{block}{Servidor de procesamiento}
+
+                \centering
+                \textbf{Python}\\
+                PyTorch
+
+                \vspace{0.2cm}
+
+                \small
+                Recepción de imágenes\\
+                Inferencia\\
+                Clasificación
+
+            \end{block}
+
+        \end{column}
+
+        % Comunicación TCP
+        \begin{column}{0.08\textwidth}
+
+            \centering
+            \Large $\longleftrightarrow$\\
+            \small TCP
+
+        \end{column}
+
+        % Aplicación Java
+        \begin{column}{0.29\textwidth}
+
+            \begin{block}{Aplicación de escritorio}
+
+                \centering
+                \textbf{Java 8}\\
+                JavaFX
+
+                \vspace{0.2cm}
+
+                \small
+                Interfaz de usuario\\
+                Gestión de cuentas\\
+                Selección de imágenes
+
+            \end{block}
+
+        \end{column}
+
+        % Comunicación JDBC
+        \begin{column}{0.08\textwidth}
+
+            \centering
+            \Large $\longleftrightarrow$\\
+            \small JDBC
+
+        \end{column}
+
+        % Persistencia MySQL
+        \begin{column}{0.16\textwidth}
+
+            \begin{block}{Persistencia}
+
+                \centering
+                \textbf{MySQL}
+
+                \vspace{0.2cm}
+
+                \small
+                Usuarios\\
+                Historial
+
+            \end{block}
+
+        \end{column}
+
+    \end{columns}
+
+    \vfill
+
+    \begin{alertblock}{Enfoque}
+        Separación de responsabilidades entre interfaz,
+        procesamiento de imágenes y persistencia de datos.
+    \end{alertblock}
+
+\end{frame}
+
+% ------------------------------------------------
+% 4. MODELO DE VISIÓN ARTIFICIAL
+% ------------------------------------------------
+
+\begin{frame}{Modelo de visión artificial}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.55\textwidth}
+
+            \begin{block}{Modelo}
+
+                \textbf{MobileNetV3 Small}
+
+                \begin{itemize}
+                    \item Arquitectura convolucional preentrenada
+                    sobre ImageNet.
+
+                    \item Transfer learning para adaptar el
+                    clasificador a las especies vegetales.
+
+                    \item Entrada de imágenes de $224 \times 224$
+                    píxeles.
+                \end{itemize}
+
+            \end{block}
+
+            \begin{block}{Conjunto de datos}
+
+                \begin{itemize}
+                    \item 4.427 imágenes.
+
+                    \item 48 clases de especies vegetales.
+
+                    \item División estratificada en entrenamiento,
+                    validación y test.
+                \end{itemize}
+
+            \end{block}
+
+        \end{column}
+
+        \begin{column}{0.41\textwidth}
+
+            \begin{exampleblock}{Resultados en test}
+
+                \centering
+
+                {\LARGE \textbf{93,51\,\%}}
+
+                Exactitud (Accuracy)
+
+                \vspace{0.6cm}
+
+                {\LARGE \textbf{93,31\,\%}}
+
+                F1-score macro
+
+                \vspace{0.4cm}
+
+                \small
+                Evaluación sobre 663 imágenes
+                independientes.
+
+            \end{exampleblock}
+
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+% ------------------------------------------------
+% 5. APLICACIÓN DE ESCRITORIO
+% ------------------------------------------------
+
+\begin{frame}{Aplicación de escritorio}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.58\textwidth}
+
+            \centering
+
+            \includegraphics[
+                width=\textwidth,
+                height=0.65\textheight,
+                keepaspectratio
+            ]{img/procesamiento_imagen.png}
+
+            \vspace{0.2cm}
+
+            \textbf{Procesamiento}
+
+        \end{column}
+
+        \begin{column}{0.38\textwidth}
+
+            \centering
+
+            \includegraphics[
+                width=\textwidth,
+                height=0.27\textheight,
+                keepaspectratio
+            ]{img/resultado_identificacion.png}
+
+            \vspace{0.1cm}
+
+            {\small Resultado}
+
+            \vspace{0.3cm}
+
+            \includegraphics[
+                width=\textwidth,
+                height=0.27\textheight,
+                keepaspectratio
+            ]{img/historial.png}
+
+            \vspace{0.1cm}
+
+            {\small Historial}
+
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+% ------------------------------------------------
+% 6. PERSISTENCIA Y COMUNICACIÓN
+% ------------------------------------------------
+
+\begin{frame}{Persistencia y comunicación}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.48\textwidth}
+
+            \begin{block}{Comunicación TCP}
+
+                \begin{itemize}
+                    \item Protocolo definido para transmitir
+                    imágenes desde Java al servidor Python.
+
+                    \item Envío de imágenes en formato binario.
+
+                    \item Respuesta estructurada mediante JSON.
+                \end{itemize}
+
+            \end{block}
+
+            \begin{center}
+                \Large
+                \textbf{Java}
+                $\longleftrightarrow$
+                \textbf{Python}
+            \end{center}
+
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+
+            \begin{block}{Persistencia MySQL}
+
+                \begin{itemize}
+                    \item Gestión de usuarios.
+
+                    \item Almacenamiento de identificaciones.
+
+                    \item Asociación del historial a cada usuario.
+
+                    \item Acceso mediante JDBC y patrón DAO.
+                \end{itemize}
+
+            \end{block}
+
+            \begin{center}
+                \Large
+                \textbf{Java}
+                $\longleftrightarrow$
+                \textbf{MySQL}
+            \end{center}
+
+        \end{column}
+
+    \end{columns}
+
+    \vfill
+
+    \begin{alertblock}{Estado de integración}
+        El servidor Python implementa la recepción de imágenes
+        y la respuesta JSON. El cliente Java y la integración
+        de la persistencia con la interfaz están pendientes.
+    \end{alertblock}
+
+\end{frame}
+
+% ------------------------------------------------
+% 7. ESTADO ACTUAL DEL DESARROLLO
+% ------------------------------------------------
+
+\begin{frame}{Estado actual del desarrollo}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.48\textwidth}
+
+            \begin{block}{Interfaz de usuario}
+
+                \begin{itemize}
+                    \item Vistas principales implementadas.
+
+                    \item Flujos de navegación desarrollados.
+
+                    \item Operaciones todavía simuladas.
+                \end{itemize}
+
+            \end{block}
+
+            \begin{block}{Modelo de visión artificial}
+
+                \begin{itemize}
+                    \item Modelo entrenado y evaluado.
+
+                    \item Servidor Python implementado.
+
+                    \item Inferencia operativa de forma
+                    independiente.
+                \end{itemize}
+
+            \end{block}
+
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+
+            \begin{block}{Persistencia}
+
+                \begin{itemize}
+                    \item Esquema MySQL definido.
+
+                    \item DAO y servicios desarrollados.
+
+                    \item Integración con la interfaz pendiente.
+                \end{itemize}
+
+            \end{block}
+
+            \begin{block}{Comunicación}
+
+                \begin{itemize}
+                    \item Protocolo TCP definido.
+
+                    \item Recepción de imágenes en Python.
+
+                    \item Cliente Java pendiente.
+                \end{itemize}
+
+            \end{block}
+
+        \end{column}
+
+    \end{columns}
+
+    \vfill
+
+    \begin{alertblock}{Situación global}
+        Los principales módulos están desarrollados,
+        pero todavía no se ha completado ni validado
+        la integración de extremo a extremo.
+    \end{alertblock}
+
+\end{frame}
+
+% ------------------------------------------------
+% 8. CONCLUSIONES Y TRABAJO PENDIENTE
+% ------------------------------------------------
+
+\begin{frame}{Conclusiones y trabajo pendiente}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \begin{column}{0.48\textwidth}
+
+            \begin{block}{Conclusiones}
+
+                \begin{itemize}
+                    \item Arquitectura modular diseñada.
+
+                    \item Principales componentes desarrollados.
+
+                    \item Modelo con un 93,51\,\% de exactitud
+                    sobre el conjunto de test.
+                \end{itemize}
+
+            \end{block}
+
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+
+            \begin{block}{Trabajo pendiente}
+
+                \begin{itemize}
+                    \item Desarrollar el cliente TCP en Java.
+
+                    \item Integrar la persistencia con la interfaz.
+
+                    \item Completar la integración entre módulos.
+
+                    \item Realizar pruebas de extremo a extremo.
+
+                    \item Integrar la captura mediante cámara.
+                \end{itemize}
+
+            \end{block}
+
+        \end{column}
+
+    \end{columns}
+
+    \vfill
+
+    \begin{center}
+
+        \Large
+        \textbf{
+            LeafVision: visión artificial aplicada
+            a la identificación vegetal.
+        }
+
+    \end{center}
+
+\end{frame}
+
+\end{document}

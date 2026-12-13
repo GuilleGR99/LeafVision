@@ -1,0 +1,25 @@
+
+flowchart TB
+    subgraph HOST["«device» Equipo local"]
+        direction TB
+
+        subgraph JAVA["«executionEnvironment» Aplicación Java 8"]
+            UI["Interfaz gráfica<br/>JavaFX · JFoenix"]
+            CTRL["Gestión de servicios<br/>y coordinación"]
+        end
+
+        subgraph PYTHON["«executionEnvironment» Servidor Python"]
+            SERVER["Servidor TCP"]
+            MODEL["Modelo de visión artificial<br/>archivo .pth"]
+            SERVER --> MODEL
+        end
+
+        subgraph MYSQL["«executionEnvironment» Servicio MySQL"]
+            DB[("Base de datos<br/>LeafVision")]
+        end
+
+        CTRL -->|"Inicia / detiene"| PYTHON
+        CTRL -->|"Inicia / detiene"| MYSQL
+        UI <-->|"TCP"| SERVER
+        UI <-->|"JDBC"| DB
+    end

@@ -27,7 +27,7 @@
 \newcommand{\grade}{Ingeniería Informática}
 \newcommand{\subject}{Proyecto de Informatica I}
 \newcommand{\documenttitle}{Actividad. Presentación preliminar del proyecto - LeafVision}
-\newcommand{\documentdate}{18 de diciembre de 2026}
+\newcommand{\documentdate}{\today}
 
 % --------------------------------------------------------------------------
 % Header and footer
@@ -99,7 +99,7 @@
         \vspace{0.5cm}
 
         {\large \studentnamecuatro}
-d de 2
+
         \vspace{2cm}
 
         {\large \documentdate}
@@ -654,8 +654,6 @@ La consulta no modifica los registros existentes.
 \section{Requisitos funcionales}
 \label{sec:requisitos-funcionales}
 
-Los requisitos funcionales describen las operaciones y servicios que debe proporcionar el sistema.
-
 \subsection{Entrada de imagen}
 \label{subsec:entrada-imagen}
 
@@ -695,7 +693,7 @@ Durante el procesamiento, la aplicación mostrará un indicador de carga para in
         RF-04 & El sistema enviará la imagen seleccionada al servidor Python mediante una conexión TCP. \\ \hline
         RF-05 & El servidor procesará la imagen utilizando un modelo de visión artificial. \\ \hline
         RF-06 & El sistema identificará una única especie vegetal por imagen. \\ \hline
-        RF-07 & Cuando la identificación sea satisfactoria, el sistema mostrará el identificador de clase, el nombre común, el nombre científico, el nivel de confianza y la imagen de referencia de la especie. La respuesta actual no incluye el nombre común, el nombre científico ni la imagen de referencia de la especie. La incorporación de estos campos queda pendiente para completar la información prevista en la especificación inicial del protocolo de comunicación. \\ \hline
+        RF-07 & Cuando la identificación sea satisfactoria, el sistema mostrará el identificador de clase, el nombre común, el nombre científico, el nivel de confianza y la imagen de referencia de la especie. \\ \hline
         RF-08 & El sistema informará al usuario cuando la confianza de la predicción sea inferior al umbral establecido. \\ \hline
         RF-09 & El sistema mostrará un indicador de carga durante el procesamiento de la imagen. \\ \hline
     \end{tabular}
@@ -706,7 +704,7 @@ En la implementación actual, la respuesta del servidor incluye únicamente el i
 \subsection{Gestión de usuarios}
 \label{subsec:gestion-usuarios}
 
-LeafVision dispondrá de un sistema de gestión de usuarios que permitirá crear cuentas e iniciar y cerrar sesiones. El registro requerirá únicamente un nombre de usuario y una contraseña. LeafVision dispondrá de un sistema de gestión de usuarios que permitirá crear cuentas e iniciar y cerrar sesiones. El registro requerirá únicamente un nombre de usuario y una contraseña. Una vez completado correctamente el registro, el usuario podrá iniciar sesión utilizando las credenciales de la cuenta recién creada.
+LeafVision dispondrá de un sistema de gestión de usuarios que permitirá crear cuentas e iniciar y cerrar sesiones. El registro requerirá únicamente un nombre de usuario y una contraseña. Una vez completado correctamente el registro, el usuario podrá iniciar sesión utilizando las credenciales de la cuenta recién creada.
 
 \begin{table}[H]
     \centering
@@ -749,7 +747,6 @@ Los usuarios autenticados podrán consultar su historial de identificaciones, qu
 \section{Requisitos no funcionales}
 \label{sec:requisitos-no-funcionales}
 
-Los requisitos no funcionales establecen las condiciones de rendimiento y seguridad que debe cumplir el sistema.
 
 \subsection{Rendimiento}
 \label{subsec:rendimiento}
@@ -791,8 +788,6 @@ El sistema deberá proteger las credenciales de los usuarios y garantizar la seg
 \label{subsec:restricciones-tecnologicas}
 
 El desarrollo de LeafVision estará condicionado por un conjunto de decisiones tecnológicas que determinan las herramientas, los lenguajes y los mecanismos de comunicación empleados en su implementación.
-
-Las restricciones tecnológicas identificadas se recogen en la Tabla~\ref{tab:restricciones-tecnologicas}.
 
 \begin{table}[H]
     \centering
@@ -844,7 +839,6 @@ El funcionamiento global del sistema sigue el siguiente flujo:
     \item Si la identificación es satisfactoria, la aplicación almacena los metadatos del resultado en MySQL, asociados al usuario autenticado.
 \end{enumerate}
 
-La Figura~\ref{fig:arquitectura-general} representa la organización de los componentes y los mecanismos de comunicación entre ellos.
 
 \begin{figure}[H]
     \centering
@@ -1233,34 +1227,6 @@ La Figura \ref{fig:secuencia_identificacion} representa esta secuencia de intera
     \includegraphics[width=\textwidth]{img/secuencia_identificacion.png}
     \caption{Diagrama de secuencia del proceso de identificación de especies vegetales.}
     \label{fig:secuencia_identificacion}
-\end{figure}
-
-\subsection{Arquitectura de despliegue}
-\label{subsec:arquitectura-despliegue}
-
-LeafVision está diseñado para ejecutarse en un único equipo local. Los componentes que forman el sistema se ejecutan en el mismo ordenador, sin necesidad de distribuir los servicios entre diferentes máquinas ni depender de infraestructura externa para realizar las identificaciones.
-
-La arquitectura de despliegue está compuesta por tres elementos principales:
-
-\begin{itemize}
-    \item \textbf{Aplicación de escritorio (Java):} constituye el punto de entrada del sistema. Proporciona la interfaz gráfica y coordina las operaciones de usuario, la comunicación con el servidor de procesamiento y el acceso a la información persistente.
-
-    \item \textbf{Servidor de procesamiento (Python):} se ejecuta como un proceso independiente y proporciona los servicios de procesamiento de imágenes. Durante su inicialización carga en memoria el modelo de visión artificial almacenado en un archivo \texttt{.pth}, que permanece disponible para realizar las inferencias.
-
-    \item \textbf{Servicio de base de datos (MySQL):} proporciona el almacenamiento persistente de la información de usuarios e identificaciones. La aplicación Java accede a él mediante JDBC.
-\end{itemize}
-
-La comunicación entre la aplicación Java y el servidor Python se realiza mediante TCP, utilizando el protocolo definido para el intercambio de imágenes y respuestas JSON. Por otra parte, el acceso a MySQL se lleva a cabo mediante conexiones JDBC, cuyos parámetros se configuran a través de variables de entorno.
-
-El servidor Python y el servicio MySQL son independientes de la aplicación de escritorio. El código disponible no contempla que Java se encargue de iniciar o detener ninguno de estos servicios. Por tanto, ambos deben encontrarse disponibles cuando la aplicación necesite utilizarlos.
-
-La Figura \ref{fig:despliegue_leafvision} representa la distribución de los componentes del sistema en el equipo local y las relaciones de comunicación entre ellos.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{img/despliegue_leafvision.png}
-    \caption{Diagrama UML de despliegue de LeafVision.}
-    \label{fig:despliegue_leafvision}
 \end{figure}
 
 \section{Entorno colaborativo y control de versiones}

@@ -1,0 +1,29 @@
+
+sequenceDiagram
+    actor U as Usuario
+    participant UI as Aplicación Java
+    participant DB as MySQL
+
+    U->>UI: Introduce usuario y contraseña
+    UI->>UI: Validar campos
+
+    alt Campos incompletos
+        UI-->>U: Solicitar credenciales completas
+    else Campos válidos
+        UI->>DB: Consultar usuario
+
+        alt Error de conexión
+            DB-->>UI: Error de persistencia
+            UI-->>U: No ha sido posible autenticar
+        else Consulta completada
+            DB-->>UI: Datos de usuario y hash
+            UI->>UI: Verificar contraseña
+
+            alt Credenciales incorrectas
+                UI-->>U: Usuario o contraseña incorrectos
+            else Credenciales correctas
+                UI->>UI: Establecer sesión
+                UI-->>U: Acceso a la aplicación
+            end
+        end
+    end

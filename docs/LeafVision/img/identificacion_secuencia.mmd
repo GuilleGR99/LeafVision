@@ -1,0 +1,41 @@
+
+sequenceDiagram
+    actor U as Usuario
+    participant J as Aplicación Java
+    participant P as Servidor Python
+    participant DB as MySQL
+
+    U->>J: Iniciar identificación
+    J->>J: Mostrar indicador de carga
+    J->>P: Establecer conexión TCP
+    J->>P: Enviar longitud e imagen
+    P->>P: Recibir imagen
+    P->>P: Ejecutar modelo de visión artificial
+    P->>P: Evaluar confianza
+
+    alt Confianza suficiente
+        P-->>J: Respuesta JSON con identificación
+        J->>J: Ocultar indicador de carga
+        J->>J: Procesar resultado
+        J-->>U: Mostrar identificación
+
+        J->>DB: Guardar análisis asociado al usuario
+        alt Persistencia correcta
+            DB-->>J: Confirmación de almacenamiento
+        else Error de persistencia
+            DB-->>J: Error al guardar
+            J-->>U: Notificar que no se guardó el análisis
+        end
+
+    else Confianza insuficiente
+        P-->>J: Respuesta JSON de identificación fallida
+        J->>J: Ocultar indicador de carga
+        J-->>U: Informar de identificación fallida
+
+    else Error de procesamiento
+        P-->>J: Respuesta JSON de error
+        J->>J: Ocultar indicador de carga
+        J-->>U: Mostrar mensaje de error
+    end
+
+    Note over J,P: La conexión TCP se cierra tras el intercambio.

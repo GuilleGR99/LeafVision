@@ -1,0 +1,32 @@
+
+sequenceDiagram
+    actor U as Usuario
+    participant UI as Aplicación Java
+    participant DB as MySQL
+
+    U->>UI: Introduce usuario y contraseña
+    UI->>UI: Validar datos
+
+    alt Datos no válidos
+        UI-->>U: Mostrar errores de validación
+    else Datos válidos
+        UI->>DB: Consultar nombre de usuario
+
+        alt Usuario ya existente
+            DB-->>UI: Usuario encontrado
+            UI-->>U: Informar de usuario existente
+        else Usuario disponible
+            DB-->>UI: Usuario no encontrado
+            UI->>UI: Generar hash de contraseña
+            UI->>DB: Insertar nueva cuenta
+
+            alt Error de persistencia
+                DB-->>UI: Error
+                UI-->>U: Informar del error
+            else Registro correcto
+                DB-->>UI: Confirmación
+                UI->>UI: Crear sesión de usuario
+                UI-->>U: Acceso a la aplicación
+            end
+        end
+    end

@@ -1,0 +1,31 @@
+
+flowchart TB
+    subgraph LOCAL["«device» Equipo local"]
+        direction TB
+
+        subgraph JAVA["«component» Aplicación de escritorio"]
+            direction TB
+            UI["Interfaz gráfica<br/>Java 8 · JavaFX · JFoenix"]
+            AUTH["Gestión de usuarios<br/>y sesiones"]
+            TCP["Cliente TCP"]
+            JDBC["Acceso a datos<br/>JDBC"]
+
+            UI --- AUTH
+            UI --- TCP
+            UI --- JDBC
+        end
+
+        PY["«component» Servidor de procesamiento<br/>Python<br/><br/>Recepción de imágenes<br/>Inferencia del modelo<br/>Respuesta JSON"]
+
+        DB[("«database» MySQL<br/><br/>Usuarios<br/>Identificaciones")]
+        
+        TCP <-->|"TCP<br/>Imagen / JSON"| PY
+        JDBC <-->|"JDBC<br/>Consultas SQL"| DB
+    end
+
+    JAVA -.->|"Inicia y detiene"| PY
+
+    style JAVA fill:#eaf2ff,stroke:#3766a6,color:#172b4d
+    style PY fill:#eaf7ef,stroke:#39835a,color:#172b4d
+    style DB fill:#fff4e5,stroke:#b7791f,color:#172b4d
+    style LOCAL fill:#ffffff,stroke:#667085,color:#344054

@@ -1,0 +1,1439 @@
+\documentclass[11pt,a4paper]{article}
+
+% --------------------------------------------------------------------------
+% Packages
+% --------------------------------------------------------------------------
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[spanish]{babel}
+\usepackage{xurl}
+
+
+% --------------------------------------------------------------------------
+% Document information
+% --------------------------------------------------------------------------
+
+\newcommand{\studentnameuno}{Alberto Noval}
+\newcommand{\studentnamedos}{Cayetano Biehler Pollaci}
+\newcommand{\studentnametres}{Guillermo García Rodríguez}
+\newcommand{\studentnamecuatro}{Juan Piza}
+\newcommand{\grade}{Ingeniería Informática}
+\newcommand{\subject}{Proyecto de Informatica I}
+\newcommand{\documenttitle}{Actividad. Presentación preliminar del proyecto - LeafVision}
+\newcommand{\documentdate}{18 de diciembre de 2026}
+
+% --------------------------------------------------------------------------
+% Header and footer
+% --------------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\setlength{\headheight}{26.85pt}
+
+\fancyhead[L]{LeafVision}
+
+\fancyhead[R]{%
+    \includegraphics[height=0.8cm]{img/uem_header_logo.jpg}%
+}
+
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\renewcommand{\contentsname}{Índice de contenidos}
+\renewcommand{\listfigurename}{Índice de figuras}
+\renewcommand{\listtablename}{Índice de tablas}
+
+% --------------------------------------------------------------------------
+% Document
+% --------------------------------------------------------------------------
+
+\begin{document}
+
+% --------------------------------------------------------------------------
+% Cover
+% --------------------------------------------------------------------------
+
+\begin{titlepage}
+    \thispagestyle{empty}
+
+    \begin{center}
+        \includegraphics[width=0.35\textwidth]{img/uem_header_logo.jpg}
+    \end{center}
+
+    \vfill
+
+    \begin{center}
+
+        {\LARGE \textbf{\documenttitle}}
+
+        \vspace{2cm}
+
+        {\large \grade}
+
+        \vspace{1cm}
+
+        {\large \subject}
+
+        \vspace{2cm}
+
+        {\large \studentnameuno}
+
+        \vspace{0.5cm}
+
+        {\large \studentnamedos}
+
+        \vspace{0.5cm}
+
+        {\large \studentnametres}
+
+        \vspace{0.5cm}
+
+        {\large \studentnamecuatro}
+d de 2
+        \vspace{2cm}
+
+        {\large \documentdate}
+    \end{center}
+
+    \vfill
+\end{titlepage}
+
+% --------------------------------------------------------------------------
+% Content
+% --------------------------------------------------------------------------
+
+% Índice de contenidos
+\tableofcontents
+\newpage
+
+% Índice de figuras
+\listoffigures
+\newpage
+
+% Índice de tablas
+\listoftables
+\newpage
+
+\section{Contexto y motivación}
+
+La gestión y conservación de los espacios naturales requiere disponer de
+información actualizada sobre la composición y distribución de las
+especies vegetales presentes en un determinado entorno. La elaboración
+de inventarios y censos de vegetación constituye una herramienta
+fundamental para el seguimiento de los ecosistemas, la evaluación de
+su estado de conservación y la planificación de actuaciones
+medioambientales.
+
+Sin embargo, la identificación de especies vegetales puede resultar
+un proceso laborioso, especialmente cuando debe realizarse sobre un
+elevado número de ejemplares. Estas tareas requieren conocimientos
+botánicos específicos y pueden implicar una inversión considerable
+de tiempo cuando se llevan a cabo mediante procedimientos
+tradicionales.
+
+En este contexto, las técnicas de visión artificial y aprendizaje
+automático ofrecen nuevas posibilidades para automatizar parcialmente
+el reconocimiento de especies vegetales a partir de imágenes. La
+utilización de modelos de clasificación permite analizar las
+características visuales de las plantas y asociarlas con las
+especies contempladas durante su entrenamiento.
+
+El proyecto \textit{LeafVision} surge con el propósito de explorar
+estas posibilidades mediante el desarrollo de una aplicación de
+escritorio capaz de identificar especies vegetales a partir de
+imágenes. La solución pretende proporcionar una herramienta de apoyo
+que facilite las tareas de identificación y pueda contribuir a
+reducir el esfuerzo asociado a los trabajos de inventario y
+seguimiento de vegetación.
+
+\section{Objetivos del proyecto}
+
+El objetivo principal de LeafVision es desarrollar una aplicación de
+escritorio capaz de identificar especies vegetales a partir de
+imágenes mediante técnicas de visión artificial, proporcionando una
+herramienta de apoyo para tareas relacionadas con la gestión y
+conservación medioambiental.
+
+Para alcanzar este objetivo general, se establecen los siguientes
+objetivos específicos:
+
+\begin{itemize}
+    \item \textbf{Desarrollo de la aplicación de escritorio:}
+    implementar una interfaz gráfica que permita a los usuarios
+    interactuar con el sistema y acceder a sus funcionalidades.
+
+    \item \textbf{Adquisición y validación de imágenes:}
+    permitir la selección de imágenes desde el dispositivo o su
+    captura mediante una cámara, verificando que cumplen los
+    requisitos establecidos.
+
+    \item \textbf{Identificación de especies vegetales:}
+    desarrollar un modelo de visión artificial capaz de clasificar
+    las especies contempladas en su conjunto de entrenamiento.
+
+    \item \textbf{Comunicación cliente-servidor:}
+    implementar un mecanismo de comunicación TCP que permita
+    transmitir las imágenes al servidor de procesamiento y recibir
+    los resultados de identificación.
+
+    \item \textbf{Gestión de usuarios:}
+    incorporar mecanismos de registro y autenticación que permitan
+    identificar a los usuarios del sistema.
+
+    \item \textbf{Persistencia de resultados:}
+    implementar un sistema de almacenamiento que permita conservar
+    los resultados de las identificaciones satisfactorias y
+    consultar posteriormente el historial asociado a cada usuario.
+\end{itemize}
+
+
+\section{Organización de la memoria}
+
+La presente memoria se estructura en once capítulos que recogen
+el diseño, las decisiones tecnológicas y el estado de desarrollo
+del proyecto LeafVision.
+
+En primer lugar, se presenta el contexto del proyecto, sus objetivos
+y el alcance de la solución propuesta. A continuación, se recogen
+los requisitos del sistema y se describe el diseño de la solución,
+incluyendo las decisiones tecnológicas adoptadas.
+
+Posteriormente, se desarrolla la arquitectura del sistema y se
+documenta la implementación de sus diferentes módulos. También
+se aborda el diseño de la interfaz de usuario y la configuración
+del entorno colaborativo utilizado durante el desarrollo.
+
+Finalmente, se presenta la planificación del proyecto, se
+identifican los principales riesgos técnicos y limitaciones
+detectados y se recogen las conclusiones junto con el trabajo
+pendiente.
+
+Dado que el proyecto se encuentra en desarrollo, esta memoria
+constituye un documento preliminar que refleja las decisiones
+adoptadas y el grado de avance alcanzado hasta el momento de
+su elaboración.
+
+\section{Descripción general}
+
+\subsection{Componentes principales}
+
+La solución se estructura en tres componentes principales, cuyas
+responsabilidades se encuentran diferenciadas:
+
+\begin{itemize}
+    \item \textbf{Aplicación de escritorio:} constituye el punto
+    de interacción con el usuario. Se encarga de gestionar las
+    cuentas, permitir la selección y captura de imágenes, solicitar
+    su procesamiento y presentar los resultados obtenidos.
+    Asimismo, gestiona la consulta del historial de identificaciones.
+
+    \item \textbf{Servidor de procesamiento:} es responsable de
+    recibir las imágenes enviadas por la aplicación, ejecutar
+    el modelo de visión artificial y generar una respuesta con
+    la información correspondiente a la identificación o al
+    error producido durante el procesamiento.
+
+    \item \textbf{Sistema de persistencia:} almacena la información
+    de los usuarios y los resultados de las identificaciones
+    satisfactorias. Permite mantener la relación entre cada usuario
+    y los análisis realizados, facilitando su posterior consulta.
+\end{itemize}
+
+\subsection{Relación entre componentes}
+
+La aplicación de escritorio actúa como componente central de
+coordinación del sistema, gestionando la interacción con el usuario,
+la comunicación con el servidor de procesamiento y el acceso a
+la información persistente.
+
+Cuando el usuario solicita una identificación, la aplicación
+establece una conexión TCP con el servidor de procesamiento y
+transmite la imagen seleccionada. El servidor ejecuta el modelo
+de visión artificial y devuelve una respuesta estructurada con
+el resultado de la operación.
+
+Una vez recibida la respuesta, la aplicación interpreta la
+información y presenta el resultado al usuario. Si la
+identificación es satisfactoria, los datos correspondientes
+se almacenan en la base de datos, asociados al usuario
+autenticado.
+
+Por otra parte, las operaciones de registro, autenticación y
+consulta del historial se gestionan directamente desde la
+aplicación de escritorio mediante el acceso al sistema de
+persistencia.
+
+Esta separación de responsabilidades permite distinguir
+el procesamiento de imágenes de la gestión de usuarios y
+datos, facilitando el desarrollo independiente de los
+componentes y su posterior integración.
+
+\subsection{Actores y casos de uso}
+
+A partir de las partes interesadas identificadas, se distinguen
+dos actores que interactúan directamente con el sistema:
+el usuario final y el equipo de mantenimiento.
+
+El usuario final dispone de las funcionalidades habituales de
+la aplicación, que comprenden el registro, la autenticación,
+la selección o captura de imágenes, la identificación de especies
+vegetales y la consulta del historial de análisis.
+
+Por su parte, el equipo de mantenimiento interviene en la
+actualización del modelo de visión artificial, permitiendo
+incorporar nuevas versiones del modelo al servidor de
+procesamiento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {img/casos_uso.png}
+    \caption{Diagrama de casos de uso de LeafVision.}
+    \label{fig:casos_uso}
+\end{figure}
+
+La Figura~\ref{fig:casos_uso} representa los actores y los
+principales casos de uso contemplados en el sistema.
+
+\subsubsection{Registro de usuario}
+
+Este caso de uso permite crear una nueva cuenta para acceder
+a las funcionalidades de LeafVision mediante un nombre de
+usuario y una contraseña.
+
+\textbf{Actor principal:} Usuario.
+
+\textbf{Precondiciones:}
+\begin{itemize}
+    \item El usuario no tiene una sesión iniciada.
+    \item La aplicación puede acceder a la base de datos.
+\end{itemize}
+
+\textbf{Flujo principal:}
+\begin{enumerate}
+    \item El usuario accede a la opción de registro.
+    \item Introduce un nombre de usuario y una contraseña.
+    \item La aplicación valida los datos proporcionados.
+    \item La aplicación comprueba que el nombre de usuario no
+    se encuentre registrado previamente.
+    \item Si las comprobaciones son satisfactorias, se crea
+    la nueva cuenta en la base de datos.
+    \item Una vez creada la cuenta, la aplicación devuelve al usuario a la pantalla de inicio de sesión.
+    \item El usuario accede a las funcionalidades de la aplicación.
+\end{enumerate}
+
+\textbf{Flujos alternativos:}
+\begin{itemize}
+    \item \textbf{Datos no válidos:} si alguno de los datos
+    proporcionados no cumple los requisitos establecidos,
+    la aplicación informa al usuario y no completa el registro.
+
+    \item \textbf{Usuario existente:} si el nombre de usuario
+    ya está registrado, la aplicación informa de esta
+    circunstancia y solicita otro nombre de usuario.
+
+    \item \textbf{Error de persistencia:} si se produce un
+    error durante la creación de la cuenta, la aplicación
+    informa al usuario y no completa el registro.
+\end{itemize}
+
+\textbf{Postcondición:} se crea una nueva cuenta y el usuario puede iniciar sesión utilizando sus credenciales.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {img/registro_usuario.png}
+    \caption{Diagrama de secuencia del registro de usuario.}
+    \label{fig:registro_usuario}
+\end{figure}
+
+
+\subsubsection{Inicio de sesión}
+
+Este caso de uso permite a los usuarios registrados acceder
+a las funcionalidades de LeafVision mediante sus credenciales.
+
+\textbf{Actor principal:} Usuario.
+
+\textbf{Precondiciones:}
+\begin{itemize}
+    \item El usuario dispone de una cuenta registrada.
+    \item El usuario no tiene una sesión iniciada.
+    \item La aplicación puede acceder a la base de datos.
+\end{itemize}
+
+\textbf{Flujo principal:}
+\begin{enumerate}
+    \item El usuario accede a la opción de inicio de sesión.
+    \item Introduce su nombre de usuario y contraseña.
+    \item La aplicación comprueba que ambos campos estén
+    informados.
+    \item La aplicación consulta en la base de datos la cuenta
+    correspondiente al nombre de usuario proporcionado.
+    \item El sistema verifica la contraseña introducida
+    utilizando el hash almacenado.
+    \item Si las credenciales son correctas, se establece
+    la sesión del usuario.
+    \item El usuario accede a las funcionalidades de la aplicación.
+\end{enumerate}
+
+\textbf{Flujos alternativos:}
+\begin{itemize}
+    \item \textbf{Campos incompletos:} si alguno de los campos
+    está vacío, la aplicación solicita que se completen
+    las credenciales.
+
+    \item \textbf{Credenciales incorrectas:} si el nombre
+    de usuario o la contraseña no son válidos, se muestra
+    un mensaje genérico indicando que las credenciales
+    son incorrectas.
+
+    \item \textbf{Error de persistencia:} si se produce
+    un error durante la consulta a la base de datos,
+    la aplicación informa de que no ha sido posible
+    completar la autenticación.
+\end{itemize}
+
+\textbf{Postcondición:} si la autenticación finaliza
+correctamente, se establece una sesión asociada al usuario.
+En caso contrario, no se inicia ninguna sesión.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {img/inicio_sesion.png}
+    \caption{Diagrama de secuencia del inicio de sesión.}
+    \label{fig:inicio_sesion}
+\end{figure}
+
+
+\subsubsection{Selección de imagen}
+
+Este caso de uso permite al usuario seleccionar una imagen
+almacenada en su dispositivo para realizar posteriormente
+la identificación de una especie vegetal.
+
+\textbf{Actor principal:} Usuario.
+
+\textbf{Precondiciones:}
+\begin{itemize}
+    \item El usuario ha iniciado sesión en la aplicación.
+\end{itemize}
+
+\textbf{Flujo principal:}
+\begin{enumerate}
+    \item El usuario accede a la funcionalidad de identificación.
+    \item Selecciona la opción para cargar una imagen.
+    \item La aplicación abre el explorador de archivos
+    del sistema operativo.
+    \item El usuario selecciona una imagen.
+    \item La aplicación comprueba que el formato sea JPG o PNG
+    y que el tamaño no supere los 10 MB.
+    \item Si la imagen cumple las condiciones establecidas,
+    la aplicación la carga y muestra una vista previa.
+    \item El usuario confirma la imagen seleccionada.
+\end{enumerate}
+
+\textbf{Flujos alternativos:}
+\begin{itemize}
+    \item \textbf{Imagen no válida:} si el formato no está
+    soportado, el tamaño supera los 10 MB o se produce
+    un error durante la lectura, la aplicación muestra
+    el mensaje correspondiente y permite seleccionar
+    otra imagen.
+
+    \item \textbf{Selección cancelada:} si el usuario cancela
+    el explorador de archivos, se interrumpe el proceso
+    y se regresa a la pantalla anterior.
+\end{itemize}
+
+\textbf{Postcondición:} si la selección finaliza correctamente,
+la imagen queda cargada en la aplicación y disponible
+para iniciar el proceso de identificación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {img/seleccion_imagen.png}
+    \caption{Diagrama de secuencia de selección de imagen.}
+    \label{fig:seleccion_imagen}
+\end{figure}
+
+
+\subsubsection{Captura de imagen mediante cámara}
+
+Este caso de uso contempla la obtención de una imagen mediante
+una cámara conectada al dispositivo, como alternativa a la
+selección de archivos.
+
+\textbf{Actor principal:} Usuario.
+
+\textbf{Precondiciones:}
+\begin{itemize}
+    \item El usuario ha iniciado sesión en la aplicación.
+    \item El dispositivo dispone de una cámara accesible.
+\end{itemize}
+
+\textbf{Flujo principal:}
+\begin{enumerate}
+    \item El usuario accede a la funcionalidad de identificación.
+    \item Selecciona la opción de captura mediante cámara.
+    \item La aplicación obtiene una imagen a través de la cámara.
+    \item La aplicación valida la imagen obtenida.
+    \item Si la imagen cumple los requisitos establecidos,
+    se muestra una vista previa.
+    \item El usuario confirma la imagen capturada.
+\end{enumerate}
+
+\textbf{Flujos alternativos:}
+\begin{itemize}
+    \item \textbf{Cámara no disponible:} si no es posible
+    acceder a la cámara, la aplicación informa al usuario
+    y no completa la captura.
+
+    \item \textbf{Imagen no válida:} si la imagen obtenida
+    no cumple los requisitos establecidos, la aplicación
+    informa al usuario y permite realizar una nueva captura.
+\end{itemize}
+
+\textbf{Postcondición:} si la captura finaliza correctamente,
+la imagen queda disponible en la aplicación para iniciar
+el proceso de identificación.
+
+\textit{Estado: funcionalidad contemplada en los requisitos,
+pendiente de implementación e integración.}
+
+
+\subsubsection{Identificación de especies vegetales}
+
+Este caso de uso describe el proceso mediante el cual el usuario
+obtiene la identificación de una especie vegetal a partir de
+una imagen previamente seleccionada y confirmada. La aplicación
+delega el procesamiento de la imagen en un servidor Python
+que ejecuta el modelo de visión artificial.
+
+\textbf{Actor principal:} Usuario.
+
+\textbf{Precondiciones:}
+\begin{itemize}
+    \item El usuario ha iniciado sesión en la aplicación.
+    \item Existe una imagen seleccionada y confirmada que cumple
+    los requisitos establecidos.
+    \item El servidor de procesamiento está disponible.
+\end{itemize}
+
+\textbf{Flujo principal:}
+\begin{enumerate}
+    \item El usuario inicia el proceso de identificación.
+    \item La aplicación muestra un indicador de carga.
+    \item La aplicación establece una conexión TCP con el
+    servidor Python y envía la imagen.
+    \item El servidor recibe la imagen y ejecuta el modelo
+    de visión artificial.
+    \item El servidor evalúa la confianza de la predicción.
+    \item Si la confianza alcanza el umbral establecido,
+    el servidor devuelve los datos de identificación.
+    \item La aplicación recibe la respuesta y oculta
+    el indicador de carga.
+    \item Una vez integrada la comunicación con el servidor, 
+    la aplicación mostrará el nombre de la especie identificada 
+    y el porcentaje de confianza incluidos en la respuesta. 
+    La presentación del nombre común, el nombre científico 
+    y la imagen de referencia queda pendiente de completar 
+    el contrato de datos.
+    \item La aplicación almacena los datos del análisis
+    en MySQL, asociados al usuario autenticado.
+\end{enumerate}
+
+\textbf{Flujos alternativos:}
+\begin{itemize}
+    \item \textbf{Confianza insuficiente:} si la predicción
+    no alcanza el umbral establecido, el servidor devuelve
+    una respuesta de identificación fallida. La aplicación
+    informa al usuario y no almacena el análisis.
+
+    \item \textbf{Error de comunicación:} si se produce
+    un error durante el establecimiento de la conexión
+    o el intercambio de datos, la aplicación oculta
+    el indicador de carga e informa al usuario.
+
+    \item \textbf{Error de procesamiento:} si el servidor
+    no puede completar la inferencia, devuelve una respuesta
+    de error y la aplicación informa al usuario.
+
+    \item \textbf{Error de persistencia:} si la identificación
+    es correcta, pero no es posible almacenar el resultado
+    en MySQL, la aplicación muestra igualmente la identificación
+    y notifica que no ha podido guardarse en el historial.
+\end{itemize}
+
+\textbf{Postcondición:} si la identificación es satisfactoria,
+el resultado se muestra al usuario. Cuando la persistencia
+también se completa correctamente, el análisis queda almacenado
+y asociado a su cuenta. Las identificaciones fallidas
+no se almacenan.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {img/identificacion_secuencia.png}
+    \caption{Diagrama de secuencia de la identificación de imagen.}
+    \label{fig:identificacion_secuencia}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {img/identificacion_actividad.png}
+    \caption{Diagrama de actividad de la identificación de imagen.}
+    \label{fig:identificacion_actividad}
+\end{figure}
+
+
+\subsubsection{Consulta del historial}
+
+Este caso de uso permite al usuario consultar las identificaciones
+realizadas anteriormente y almacenadas en la base de datos.
+Cada registro contiene la información del resultado y está
+asociado a la cuenta que realizó el análisis.
+
+\textbf{Actor principal:} Usuario.
+
+\textbf{Precondiciones:}
+\begin{itemize}
+    \item El usuario ha iniciado sesión en la aplicación.
+    \item La aplicación puede acceder a la base de datos.
+\end{itemize}
+
+\textbf{Flujo principal:}
+\begin{enumerate}
+    \item El usuario accede a la sección del historial.
+    \item La aplicación obtiene el identificador del usuario autenticado.
+    \item La aplicación solicita a MySQL los análisis asociados a dicho usuario.
+    \item La base de datos devuelve los registros correspondientes.
+    \item La aplicación muestra los resultados en un listado.
+    \item Cada elemento del listado incluye el nombre común,
+    el nombre científico, el porcentaje de confianza,
+    la imagen de referencia y la fecha de identificación.
+\end{enumerate}
+
+\textbf{Flujos alternativos:}
+\begin{itemize}
+    \item \textbf{Historial vacío:} si el usuario no tiene
+    identificaciones almacenadas, la aplicación muestra
+    un mensaje indicando que no existen registros.
+
+    \item \textbf{Error de persistencia:} si se produce
+    un error durante la consulta a MySQL, la aplicación
+    informa al usuario de que no ha sido posible recuperar
+    el historial.
+\end{itemize}
+
+\textbf{Postcondición:} el usuario visualiza los análisis
+almacenados asociados exclusivamente a su cuenta.
+La consulta no modifica los registros existentes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {img/consulta_historial.png}
+    \caption{Diagrama de actividad de consulta del historial.}
+    \label{fig:consulta_historial}
+\end{figure}
+
+\section{Requisitos funcionales}
+\label{sec:requisitos-funcionales}
+
+Los requisitos funcionales describen las operaciones y servicios que debe proporcionar el sistema.
+
+\subsection{Entrada de imagen}
+\label{subsec:entrada-imagen}
+
+El sistema debe permitir al usuario proporcionar una imagen de una planta para su posterior identificación. Para ello, se contemplan dos mecanismos de entrada: la selección de una imagen almacenada en el dispositivo y la captura mediante una cámara.
+
+Las imágenes proporcionadas deberán cumplir las restricciones de formato y tamaño establecidas. Además, el sistema mostrará una vista previa de la imagen seleccionada y notificará cualquier error de validación, permitiendo al usuario seleccionar otra imagen.
+
+\begin{table}[H]
+    \centering
+    \caption{Requisitos funcionales de entrada de imagen.}
+    \label{tab:rf-entrada-imagen}
+    \begin{tabular}{|c|p{11cm}|}
+        \hline
+        \textbf{ID} & \textbf{Requisito} \\ \hline
+        RF-01 & El sistema permitirá seleccionar una imagen almacenada en el dispositivo del usuario. \\ \hline
+        RF-02 & El sistema permitirá capturar imágenes mediante una cámara. \\ \hline
+        RF-03 & El sistema admitirá imágenes en formato JPG y PNG, con un tamaño máximo de 10 MB. \\ \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Procesamiento e identificación}
+\label{subsec:procesamiento-identificacion}
+
+El sistema deberá procesar las imágenes proporcionadas mediante un modelo de visión artificial ejecutado en un servidor Python. La comunicación entre la aplicación de escritorio y dicho servidor se realizará mediante el protocolo TCP.
+
+Cada imagen deberá contener una única planta susceptible de identificación. Cuando el procesamiento finalice correctamente, el sistema mostrará la información asociada a la especie identificada. En caso de que la confianza de la predicción no alcance el umbral establecido, se notificará al usuario que no ha sido posible realizar una identificación satisfactoria.
+
+Durante el procesamiento, la aplicación mostrará un indicador de carga para informar al usuario de que la operación continúa en curso.
+
+\begin{table}[H]
+    \centering
+    \caption{Requisitos funcionales de procesamiento e identificación.}
+    \label{tab:rf-procesamiento}
+    \begin{tabular}{|c|p{11cm}|}
+        \hline
+        \textbf{ID} & \textbf{Requisito} \\ \hline
+        RF-04 & El sistema enviará la imagen seleccionada al servidor Python mediante una conexión TCP. \\ \hline
+        RF-05 & El servidor procesará la imagen utilizando un modelo de visión artificial. \\ \hline
+        RF-06 & El sistema identificará una única especie vegetal por imagen. \\ \hline
+        RF-07 & Cuando la identificación sea satisfactoria, el sistema mostrará el identificador de clase, el nombre común, el nombre científico, el nivel de confianza y la imagen de referencia de la especie. La respuesta actual no incluye el nombre común, el nombre científico ni la imagen de referencia de la especie. La incorporación de estos campos queda pendiente para completar la información prevista en la especificación inicial del protocolo de comunicación. \\ \hline
+        RF-08 & El sistema informará al usuario cuando la confianza de la predicción sea inferior al umbral establecido. \\ \hline
+        RF-09 & El sistema mostrará un indicador de carga durante el procesamiento de la imagen. \\ \hline
+    \end{tabular}
+\end{table}
+
+En la implementación actual, la respuesta del servidor incluye únicamente el identificador de clase y el nivel de confianza. La incorporación del nombre común, el nombre científico y la imagen de referencia queda pendiente de completar el contrato de comunicación.
+
+\subsection{Gestión de usuarios}
+\label{subsec:gestion-usuarios}
+
+LeafVision dispondrá de un sistema de gestión de usuarios que permitirá crear cuentas e iniciar y cerrar sesiones. El registro requerirá únicamente un nombre de usuario y una contraseña. LeafVision dispondrá de un sistema de gestión de usuarios que permitirá crear cuentas e iniciar y cerrar sesiones. El registro requerirá únicamente un nombre de usuario y una contraseña. Una vez completado correctamente el registro, el usuario podrá iniciar sesión utilizando las credenciales de la cuenta recién creada.
+
+\begin{table}[H]
+    \centering
+    \caption{Requisitos funcionales de gestión de usuarios.}
+    \label{tab:rf-usuarios}
+    \begin{tabular}{|c|p{11cm}|}
+        \hline
+        \textbf{ID} & \textbf{Requisito} \\ \hline
+        RF-10 & El sistema permitirá registrar nuevos usuarios mediante un nombre de usuario y una contraseña. \\ \hline
+        RF-11 & El sistema comprobará que el nombre de usuario no esté registrado previamente. \\ \hline
+        RF-12 & El sistema permitirá iniciar sesión utilizando las credenciales de una cuenta registrada. \\ \hline
+        RF-13 & Tras completar correctamente el registro, el usuario deberá iniciar sesión. \\ \hline
+        RF-14 & El sistema permitirá al usuario autenticado cerrar su sesión. \\ \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Persistencia e historial}
+\label{subsec:persistencia-historial}
+
+El sistema almacenará los datos de las cuentas de usuario y los resultados de las identificaciones satisfactorias. Cada resultado quedará asociado al usuario que haya realizado la operación.
+
+Los usuarios autenticados podrán consultar su historial de identificaciones, que mostrará la información correspondiente a cada resultado. Las imágenes originales proporcionadas para el análisis no se almacenarán; únicamente se persistirán los metadatos asociados al resultado.
+
+\begin{table}[H]
+    \centering
+    \caption{Requisitos funcionales de persistencia e historial.}
+    \label{tab:rf-persistencia}
+    \begin{tabular}{|c|p{11cm}|}
+        \hline
+        \textbf{ID} & \textbf{Requisito} \\ \hline
+        RF-15 & El sistema almacenará los datos de las cuentas de usuario. \\ \hline
+        RF-16 & El sistema almacenará los resultados de las identificaciones satisfactorias. \\ \hline
+        RF-17 & Cada identificación almacenada estará asociada al usuario que la haya realizado. \\ \hline
+        RF-18 & El sistema permitirá al usuario autenticado consultar su historial de identificaciones. \\ \hline
+        RF-19 & El sistema mostrará, para cada identificación almacenada, el nombre común, el nombre científico, el porcentaje de confianza, la imagen de referencia y la fecha de realización. \\ \hline
+        RF-20 & El sistema garantizará que cada usuario únicamente pueda consultar sus propias identificaciones. \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Requisitos no funcionales}
+\label{sec:requisitos-no-funcionales}
+
+Los requisitos no funcionales establecen las condiciones de rendimiento y seguridad que debe cumplir el sistema.
+
+\subsection{Rendimiento}
+\label{subsec:rendimiento}
+
+El sistema deberá ofrecer tiempos de respuesta adecuados para que la identificación de especies pueda realizarse de manera fluida. Se establece un tiempo máximo objetivo para completar el procesamiento de una imagen.
+
+\begin{table}[H]
+    \centering
+    \caption{Requisitos no funcionales de rendimiento.}
+    \label{tab:rnf-rendimiento}
+    \begin{tabular}{|c|p{11cm}|}
+        \hline
+        \textbf{ID} & \textbf{Requisito} \\ \hline
+        RNF-01 & El sistema tendrá como objetivo completar el proceso de identificación en menos de 5 segundos, medidos desde que el usuario inicia la operación hasta que la aplicación recibe la respuesta del servidor. Su cumplimiento deberá verificarse mediante pruebas de rendimiento una vez completada la integración de los componentes. \\ \hline
+    \end{tabular}
+\end{table}
+
+
+\subsection{Seguridad}
+\label{subsec:seguridad}
+
+El sistema deberá proteger las credenciales de los usuarios y garantizar la seguridad de las operaciones de acceso a la base de datos. Asimismo, deberá preservar el aislamiento de la información correspondiente a cada cuenta.
+
+\begin{table}[H]
+    \centering
+    \caption{Requisitos no funcionales de seguridad.}
+    \label{tab:rnf-seguridad}
+    \begin{tabular}{|c|p{11cm}|}
+        \hline
+        \textbf{ID} & \textbf{Requisito} \\ \hline
+        RNF-02 & Las contraseñas se almacenarán utilizando el algoritmo PBKDF2-HMAC-SHA256 con una sal individual. \\ \hline
+        RNF-03 & Las consultas a la base de datos se realizarán mediante sentencias parametrizadas para prevenir ataques de inyección SQL. \\ \hline
+        RNF-04 & Cada usuario únicamente podrá acceder a su propio historial de identificaciones. \\ \hline
+        RNF-05 & Las credenciales de acceso a la base de datos se gestionarán mediante variables de entorno y no se incluirán directamente en el código fuente. \\ \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Restricciones tecnológicas}
+\label{subsec:restricciones-tecnologicas}
+
+El desarrollo de LeafVision estará condicionado por un conjunto de decisiones tecnológicas que determinan las herramientas, los lenguajes y los mecanismos de comunicación empleados en su implementación.
+
+Las restricciones tecnológicas identificadas se recogen en la Tabla~\ref{tab:restricciones-tecnologicas}.
+
+\begin{table}[H]
+    \centering
+    \caption{Restricciones tecnológicas del sistema.}
+    \label{tab:restricciones-tecnologicas}
+    \begin{tabular}{|c|p{11cm}|}
+        \hline
+        \textbf{ID} & \textbf{Restricción} \\ \hline
+        RT-01 & La aplicación de escritorio y sus módulos deberán ser compatibles con Java 8 (1.8). \\ \hline
+        RT-02 & La interfaz gráfica se desarrollará utilizando JavaFX y JFoenix. \\ \hline
+        RT-03 & La persistencia se implementará mediante MySQL, utilizando JDBC para el acceso desde Java. \\ \hline
+        RT-04 & El servidor encargado del procesamiento y la inferencia se desarrollará en Python. \\ \hline
+        RT-05 & La comunicación entre la aplicación Java y el servidor Python utilizará el protocolo TCP. \\ \hline
+        RT-06 & El intercambio de información entre ambos componentes utilizará mensajes JSON para las respuestas del servidor. \\ \hline
+        RT-07 & El despliegue del sistema estará orientado a un entorno local. \\ \hline
+        RT-08 & El desarrollo de la aplicación Java se realizará utilizando Eclipse. \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Diseño general de la solución}
+\label{sec:diseno-general}
+
+LeafVision se plantea como una aplicación de escritorio compuesta por tres elementos principales: una aplicación cliente desarrollada en Java, un servidor de procesamiento implementado en Python y una base de datos MySQL. Los tres componentes están concebidos para ejecutarse en un mismo equipo, dentro de un entorno local.
+
+La aplicación Java constituye el componente central del sistema y se encarga de gestionar la interacción con el usuario, la autenticación, la comunicación con el servidor de procesamiento y el acceso a la información persistida. La interfaz gráfica se desarrolla mediante JavaFX, mientras que el acceso a la base de datos se realiza utilizando JDBC.
+
+El servidor Python tiene como responsabilidad ejecutar el modelo de visión artificial encargado de identificar las especies vegetales. Para ello, recibe las imágenes enviadas por la aplicación Java mediante una conexión TCP, realiza la inferencia y devuelve una respuesta estructurada en formato JSON. El servidor no accede directamente a la base de datos.
+
+Por su parte, MySQL almacena la información de las cuentas de usuario y los resultados de las identificaciones satisfactorias. La aplicación Java es el único componente que interactúa directamente con esta base de datos.
+
+\subsection{Organización y comunicación entre componentes}
+
+La comunicación entre la aplicación Java y el servidor Python se realiza mediante conexiones TCP independientes. Cada conexión permite transmitir una única imagen y recibir la respuesta correspondiente en formato JSON. Una vez completado el intercambio, la conexión se cierra.
+
+El servidor Python se ejecuta como un proceso independiente de la aplicación de escritorio. Para que puedan realizarse identificaciones, debe encontrarse iniciado y disponible para recibir las solicitudes de la aplicación Java. Por su parte, la base de datos MySQL debe estar accesible para permitir las operaciones de autenticación y persistencia.
+
+\subsection{Flujo general de funcionamiento}
+
+El funcionamiento global del sistema sigue el siguiente flujo:
+
+\begin{enumerate}
+    \item El servidor Python se inicia y queda a la espera de conexiones TCP.
+    \item El usuario inicia LeafVision y se registra o inicia sesión.
+    \item Una vez autenticado, selecciona una imagen para su identificación.
+    \item La aplicación valida la imagen y establece una conexión TCP con el servidor Python.
+    \item El servidor recibe la imagen y ejecuta la inferencia mediante el modelo de visión artificial.
+    \item El servidor devuelve el resultado del procesamiento en formato JSON.
+    \item La aplicación Java interpreta la respuesta y muestra el resultado al usuario.
+    \item Si la identificación es satisfactoria, la aplicación almacena los metadatos del resultado en MySQL, asociados al usuario autenticado.
+\end{enumerate}
+
+La Figura~\ref{fig:arquitectura-general} representa la organización de los componentes y los mecanismos de comunicación entre ellos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/arquitectura_general.png}
+    \caption{Arquitectura general de LeafVision.}
+    \label{fig:arquitectura-general}
+\end{figure}
+
+\subsection{Diseño de los componentes}
+
+\subsubsection{Aplicación de escritorio (Java)}
+
+La aplicación de escritorio constituye el componente principal de LeafVision, ya que proporciona la interfaz de interacción con el usuario y coordina la comunicación con el servidor de procesamiento y la base de datos. Está desarrollada en Java 8 y utiliza JavaFX para la construcción de la interfaz gráfica.
+
+Su estructura funcional se organiza en los siguientes módulos:
+
+\begin{itemize}
+    \item \textbf{Interfaz gráfica:} permite navegar por las distintas secciones de la aplicación y acceder a las funcionalidades disponibles. La navegación principal se articula mediante un menú lateral que proporciona acceso a las secciones de inicio, análisis, historial y perfil.
+
+    \item \textbf{Gestión de usuarios:} contempla el registro de nuevas cuentas, la autenticación y el cierre de sesión.
+
+    \item \textbf{Gestión de identificaciones:} permite seleccionar imágenes para su análisis y presentar los resultados proporcionados por el servidor Python. También contempla la gestión de resultados con baja confianza y la comunicación de errores durante el procesamiento.
+
+    \item \textbf{Comunicación TCP:} proporciona el mecanismo previsto para enviar las imágenes al servidor Python y recibir las respuestas en formato JSON.
+
+    \item \textbf{Persistencia:} contempla el acceso a la base de datos MySQL mediante JDBC para gestionar las cuentas de usuario y el historial de identificaciones. El módulo de persistencia dispone de implementaciones específicas, aunque su integración con la interfaz gráfica está pendiente.\end{itemize}
+
+La interfaz permite visualizar los resultados de las identificaciones mediante la especie detectada y el nivel de confianza estimado por el modelo. Cuando la confianza supera el umbral establecido, el resultado se presenta como una identificación satisfactoria. En caso contrario, se muestra una advertencia indicando que la predicción no es concluyente.
+
+La Figura \ref{fig:resultado_identificacion} muestra un ejemplo de identificación satisfactoria, mientras que la Figura \ref{fig:resultado_baja_confianza} representa un resultado cuya confianza no alcanza el umbral establecido.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/resultado_identificacion.png}
+    \caption{Interfaz de presentación de una identificación satisfactoria.}
+    \label{fig:resultado_identificacion}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/resultado_baja_confianza.png}
+    \caption{Interfaz de presentación de una identificación con baja confianza.}
+    \label{fig:resultado_baja_confianza}
+\end{figure}
+
+Durante el procesamiento de una imagen, la aplicación muestra una pantalla de espera que informa al usuario de que el modelo de visión artificial está realizando el análisis, como se observa en la Figura \ref{fig:procesamiento_imagen}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/procesamiento_imagen.png}
+    \caption{Interfaz durante el procesamiento de una imagen.}
+    \label{fig:procesamiento_imagen}
+\end{figure}
+
+Por otra parte, la aplicación incorpora una sección de historial desde la que cada usuario puede consultar sus identificaciones anteriores. Los registros muestran la especie identificada, su nombre científico, el nivel de confianza y la fecha del análisis. La Figura \ref{fig:historial} muestra la disposición de esta información.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/historial.png}
+    \caption{Interfaz de consulta del historial de identificaciones.}
+    \label{fig:historial}
+\end{figure}
+
+Finalmente, cuando se produce un error durante el procesamiento, la aplicación informa al usuario y ofrece la posibilidad de reintentar la operación o seleccionar otra imagen. Este comportamiento se ilustra en la Figura \ref{fig:error_procesamiento}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/error_procesamiento.png}
+    \caption{Interfaz de gestión de errores durante la identificación.}
+    \label{fig:error_procesamiento}
+\end{figure}
+
+Cabe señalar que, en esta fase, las operaciones de autenticación, almacenamiento y clasificación de la interfaz se apoyan en implementaciones simuladas (\texttt{MockStore} y \texttt{MockClassifier}). Por tanto, las vistas y los flujos de interacción están implementados, pero su integración con los módulos reales de persistencia y procesamiento se encuentra pendiente.
+
+\subsubsection{Servidor de procesamiento (Python)}
+
+El servidor de procesamiento constituye el componente encargado de
+ejecutar las tareas de visión artificial de LeafVision. Su función
+principal es recibir las imágenes enviadas por la aplicación Java,
+procesarlas mediante el modelo de clasificación y devolver los
+resultados obtenidos.
+
+El servidor está desarrollado en Python y utiliza PyTorch para
+ejecutar el modelo de visión artificial. Su implementación se
+organiza en dos elementos principales: el módulo de clasificación,
+responsable de cargar el modelo y realizar las predicciones, y el
+servidor TCP, encargado de recibir las solicitudes y devolver las
+respuestas correspondientes.
+
+\paragraph{Modelo de visión artificial}
+
+El modelo implementado utiliza la arquitectura MobileNetV3 Small,
+una red neuronal convolucional cuyos pesos preentrenados en ImageNet
+se emplean como punto de partida para el entrenamiento. Para
+adaptarla al problema de clasificación planteado, se sustituye
+la última capa clasificadora por una nueva capa completamente
+conectada, dimensionada para las 48 clases vegetales contempladas
+en el conjunto de datos.
+
+Se utiliza una estrategia de transferencia de aprendizaje
+(\textit{transfer learning}), manteniendo congelado el extractor
+de características de la red preentrenada y optimizando únicamente
+la nueva capa clasificadora. Para ello, se emplea el optimizador
+AdamW y la función de pérdida Cross Entropy.
+
+El proceso de entrenamiento incorpora un mecanismo de reducción
+adaptativa de la tasa de aprendizaje mediante
+\texttt{ReduceLROnPlateau}, que ajusta dicho parámetro en función
+de la evolución del F1 macro sobre el conjunto de validación.
+Asimismo, se utiliza parada temprana (\textit{early stopping})
+para evitar prolongar innecesariamente el entrenamiento.
+
+Las imágenes se redimensionan a 224 $\times$ 224 píxeles, se
+convierten al espacio de color RGB y se normalizan utilizando
+los parámetros de normalización de ImageNet. Durante el
+entrenamiento se aplican transformaciones de aumento de datos
+(\textit{data augmentation}), incluyendo volteos horizontales
+y verticales, rotaciones de hasta 15 grados y modificaciones
+de color. Estas transformaciones permiten introducir variabilidad
+en las imágenes de entrenamiento y favorecer la capacidad de
+generalización del modelo.
+
+\paragraph{Preparación del conjunto de datos}
+
+Para entrenar el modelo se ha utilizado el conjunto de datos
+\textit{Leaves of 48 Plants Dataset}, obtenido de Kaggle. Este
+conjunto contiene un total de 4.427 imágenes distribuidas entre
+48 clases correspondientes a distintas especies vegetales.
+
+Las imágenes se organizan en tres particiones independientes:
+entrenamiento, validación y prueba. La distribución utilizada
+es aproximadamente del 70\,\%, 15\,\% y 15\,\%, respectivamente,
+tal como se muestra en la Tabla~\ref{tab:distribucion-dataset}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Distribución del conjunto de datos.}
+    \label{tab:distribucion-dataset}
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Partición} & \textbf{Imágenes} & \textbf{Porcentaje} \\
+        \hline
+        Entrenamiento & 3.101 & 70,05\,\% \\
+        Validación    & 663   & 14,98\,\% \\
+        Prueba        & 663   & 14,98\,\% \\
+        \hline
+        Total         & 4.427 & 100\,\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La división se realiza mediante una estrategia de particionado
+estratificado por grupos, utilizando
+\texttt{StratifiedGroupKFold}. De este modo, se mantiene una
+distribución equilibrada de las clases entre las distintas
+particiones. Además, se emplean hashes SHA-256 de las imágenes
+como identificadores de grupo para evitar que duplicados exactos
+aparezcan en más de una partición.
+
+La selección del modelo se realiza tomando como referencia
+el mejor F1 macro obtenido durante la validación. El checkpoint
+seleccionado corresponde a la época 13 del entrenamiento.
+
+\paragraph{Inferencia y clasificación}
+
+La inferencia se implementa en la clase \texttt{PlantClassifier}.
+Al iniciarse el servidor, se carga el modelo entrenado, almacenado
+en un archivo con extensión \texttt{.pth}, junto con el fichero
+de correspondencia entre índices y clases. Ambos permanecen
+disponibles en memoria durante toda la ejecución, evitando
+tener que cargar nuevamente el modelo para cada solicitud.
+
+Cada imagen recibida se somete al mismo proceso de
+preprocesamiento utilizado durante la evaluación. A continuación,
+la red genera una salida para cada clase, que se transforma
+mediante la función \textit{softmax} en una distribución de
+probabilidades.
+
+La predicción se selecciona a partir de la clase con mayor
+probabilidad. Para evitar aceptar resultados con un nivel de
+confianza insuficiente, se establece un umbral del 70\,\%.
+Si la confianza de la predicción no alcanza dicho valor,
+la identificación se rechaza.
+
+\paragraph{Evaluación del modelo}
+
+El rendimiento del modelo se ha evaluado utilizando un conjunto
+de prueba independiente, compuesto por 663 imágenes distribuidas
+entre las 48 clases contempladas. Este conjunto no interviene
+en el proceso de entrenamiento ni en la selección del mejor
+checkpoint, por lo que permite obtener una estimación independiente
+de su rendimiento.
+
+Los resultados obtenidos se resumen en la
+Tabla~\ref{tab:resultados-modelo}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Resultados de evaluación del modelo de clasificación.}
+    \label{tab:resultados-modelo}
+    \begin{tabular}{lc}
+        \hline
+        \textbf{Métrica} & \textbf{Resultado} \\
+        \hline
+        Accuracy & 93,51\,\% \\
+        Macro Precision & 94,58\,\% \\
+        Macro Recall & 93,06\,\% \\
+        Macro F1-score & 93,31\,\% \\
+        Weighted F1-score & 93,39\,\% \\
+        Confianza media & 94,11\,\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La exactitud (\textit{accuracy}) representa la proporción de
+predicciones correctas sobre el total de imágenes evaluadas.
+Las métricas \textit{macro precision}, \textit{macro recall}
+y \textit{macro F1-score} se calculan considerando por igual
+todas las clases, mientras que el \textit{weighted F1-score}
+pondera su contribución según el número de muestras de cada clase.
+
+Por último, la confianza media representa el promedio de las
+probabilidades asignadas a las predicciones seleccionadas por
+el modelo. Este valor no debe interpretarse como una medida
+directa de exactitud.
+
+Los resultados muestran un rendimiento global superior al
+93\,\% en las principales métricas de clasificación. No obstante,
+el modelo está limitado a las especies presentes en su conjunto
+de entrenamiento y su rendimiento depende de las características
+de las imágenes de entrada.
+
+\paragraph{Funcionamiento del servidor}
+
+El servidor escucha conexiones TCP en la dirección local
+\texttt{127.0.0.1}, utilizando el puerto 5000 por defecto.
+Las solicitudes se procesan secuencialmente, atendiendo una
+petición antes de comenzar con la siguiente.
+
+Por cada conexión TCP, el servidor recibe una única imagen,
+ejecuta su procesamiento y devuelve una única respuesta JSON.
+Una vez completado el intercambio, la conexión se cierra.
+
+Una vez recibida la imagen, se comprueba que su contenido
+corresponde a un formato JPEG o PNG válido y que no supera
+el tamaño máximo de 10 MiB. Posteriormente, los bytes recibidos
+se escriben en un fichero temporal para permitir su procesamiento
+mediante el clasificador. Este fichero se elimina una vez
+finalizada la operación, tanto si el procesamiento termina
+correctamente como si se produce un error.
+
+Cuando la identificación es satisfactoria, la respuesta JSON
+incluye el identificador de la clase identificada y la confianza
+de la predicción. En caso de que la confianza no alcance el
+umbral establecido o se produzca algún otro error durante
+el procesamiento, el servidor devuelve una respuesta indicando
+que la operación no ha sido satisfactoria, junto con el código
+y la descripción del error.
+
+La implementación contempla errores relacionados con imágenes
+no válidas, formatos no admitidos, tamaño excesivo y confianza
+insuficiente. También incorpora un tiempo máximo de espera
+para las operaciones de recepción y registro de eventos mediante
+el módulo de \texttt{logging}.
+
+La respuesta actual no incluye el nombre común, el nombre
+científico ni la imagen de referencia de la especie. La
+incorporación de estos campos queda pendiente para completar
+la información prevista en la especificación inicial del
+protocolo de comunicación.
+
+Finalmente, el servidor no realiza operaciones de persistencia
+ni accede directamente a la base de datos. Su responsabilidad
+se limita al procesamiento de imágenes y a la generación de
+resultados, dejando a la aplicación Java la presentación de
+la información y su almacenamiento.
+
+\subsubsection{Base de datos (MySQL)}
+
+La persistencia de LeafVision se implementa mediante una base de datos relacional MySQL, gestionada directamente desde la aplicación Java a través de JDBC. Su finalidad es conservar la información de las cuentas de usuario y los resultados de las identificaciones satisfactorias, permitiendo su posterior consulta desde la aplicación.
+
+El esquema de la base de datos está compuesto por dos tablas principales:
+
+\begin{itemize}
+    \item \textbf{Tabla \texttt{users}:} almacena la información de las cuentas registradas en la aplicación. Incluye un identificador único, el nombre de usuario, el hash de la contraseña y la fecha de creación de la cuenta.
+
+    \item \textbf{Tabla \texttt{analyses}:} almacena los resultados de las identificaciones satisfactorias. Contiene el identificador del análisis, el usuario asociado, el identificador de la clase identificada, el nombre común, el nombre científico, el nivel de confianza, la referencia a la imagen de referencia y la fecha del análisis.
+\end{itemize}
+
+Ambas tablas mantienen una relación de uno a muchos (1:N), de manera que un usuario puede tener múltiples identificaciones registradas, mientras que cada análisis pertenece exclusivamente a un usuario. Esta relación se establece mediante el campo \texttt{user\_id}, que actúa como clave foránea en la tabla \texttt{analyses}.
+
+La Figura \ref{fig:der_leafvision} representa el modelo entidad-relación de la base de datos y los atributos principales de cada entidad.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.35\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/ddbb_arquitectura.png}
+    \end{minipage}
+    \caption{Modelo entidad-relación de la base de datos de LeafVision.}
+    \label{fig:der_leafvision}
+\end{figure}
+
+En cuanto a los criterios de almacenamiento, únicamente se insertan registros en la tabla \texttt{analyses} cuando el servidor Python devuelve una respuesta satisfactoria, identificada mediante el campo \texttt{success = true}. Las solicitudes fallidas no generan registros en el historial.
+
+Asimismo, las imágenes originales enviadas para su procesamiento no se almacenan en la base de datos. El campo \texttt{reference\_image} conserva una referencia o nombre de archivo asociado a la imagen de referencia de la especie, sin almacenar su contenido binario.
+
+Por último, las contraseñas de los usuarios no se conservan en texto plano, sino mediante hashes generados con PBKDF2-HMAC-SHA256 y una sal individual. El acceso a los datos se realiza desde Java mediante consultas SQL parametrizadas, contribuyendo a proteger las operaciones de persistencia frente a ataques de inyección SQL.
+
+\subsection{Comunicación entre componentes}
+
+\subsubsection{Aplicación y servidor}
+
+La comunicación entre la aplicación de escritorio y el servidor de procesamiento se realiza mediante el protocolo TCP. Este mecanismo permite transferir las imágenes desde Java hasta Python y recibir posteriormente los resultados de la identificación.
+
+El intercambio sigue un modelo de petición-respuesta, en el que cada conexión TCP transporta una única solicitud y su correspondiente respuesta. El proceso se desarrolla en las siguientes etapas:
+
+\begin{enumerate}
+    \item \textbf{Establecimiento de la conexión:} el cliente Java establece una conexión TCP con el servidor Python.
+
+    \item \textbf{Envío de la imagen:} Java transmite la longitud de la imagen mediante un prefijo de 4 bytes, seguido de los datos binarios originales del archivo.
+
+    \item \textbf{Procesamiento:} Python recibe los datos, reconstruye la imagen y ejecuta el modelo de visión artificial.
+
+    \item \textbf{Envío de la respuesta:} el servidor transmite la longitud del mensaje de respuesta mediante otro prefijo de 4 bytes, seguido del contenido JSON codificado en UTF-8.
+
+    \item \textbf{Cierre de la conexión:} una vez completado el intercambio, ambos extremos cierran la conexión TCP.
+\end{enumerate}
+
+Los prefijos de longitud utilizan un entero sin signo de 4 bytes en orden \textit{big-endian} (orden de red). Este mecanismo permite determinar la cantidad exacta de datos que debe recibirse en cada mensaje, evitando depender de los límites de los paquetes TCP.
+
+La solicitud contiene los bytes originales de la imagen, sin necesidad de codificación Base64. Por su parte, la respuesta utiliza JSON para estructurar la información intercambiada entre ambos componentes.
+
+La especificación contempla que una identificación satisfactoria incluya el identificador de clase, el nombre común, el nombre científico, el nivel de confianza y la referencia a la imagen de la especie. Sin embargo, la implementación actual del servidor devuelve únicamente el identificador de clase y la confianza. Por tanto, es necesario completar este contrato de datos para disponer de toda la información prevista por la aplicación.
+
+En cuanto a la integración, el objetivo es que la aplicación Java gestione el ciclo de comunicación con el servidor y entregue el resultado recibido a los módulos de presentación y persistencia. De esta forma, las identificaciones satisfactorias podrán mostrarse al usuario y almacenarse asociadas a su cuenta, mientras que las respuestas fallidas se comunicarán sin generar registros en el historial.
+
+La integración completa entre la interfaz gráfica, el cliente TCP, el servidor Python y la persistencia constituye el paso necesario para disponer del flujo funcional de identificación de extremo a extremo.
+
+\subsubsection{Aplicación y base de datos}
+
+La aplicación de escritorio accede directamente a la base de datos MySQL mediante JDBC (\textit{Java Database Connectivity}). Este mecanismo permite ejecutar las operaciones necesarias para la gestión de usuarios y la persistencia de los resultados de identificación.
+
+La comunicación entre ambos componentes comprende las siguientes operaciones:
+
+\begin{itemize}
+    \item \textbf{Registro de usuarios:} inserción de nuevas cuentas en la tabla \texttt{users}, previa comprobación de que el nombre de usuario no se encuentre registrado.
+
+    \item \textbf{Autenticación:} consulta de la información asociada a un nombre de usuario y verificación de las credenciales proporcionadas.
+
+    \item \textbf{Almacenamiento de identificaciones:} inserción de los resultados satisfactorios en la tabla \texttt{analyses}, asociándolos al usuario autenticado.
+
+    \item \textbf{Consulta del historial:} recuperación de las identificaciones pertenecientes al usuario que ha iniciado sesión, ordenadas según su fecha de registro.
+\end{itemize}
+
+Las operaciones de acceso a datos se realizan mediante consultas SQL parametrizadas utilizando \texttt{PreparedStatement}. Este mecanismo permite separar las instrucciones SQL de los valores proporcionados por el usuario y contribuye a prevenir ataques de inyección SQL.
+
+Asimismo, las credenciales de acceso a MySQL se obtienen mediante variables de entorno, evitando su inclusión directa en el código fuente de la aplicación.
+
+De esta forma, Java centraliza todas las operaciones de persistencia, manteniendo la base de datos independiente del servidor de procesamiento de imágenes.
+
+\subsection{Flujo de funcionamiento del sistema}
+
+El siguiente flujo describe el funcionamiento previsto del sistema una vez completada la integración de sus componentes. En el estado actual del proyecto, la interfaz gráfica, la persistencia y el servidor de procesamiento disponen de implementaciones independientes, pero todavía no se ha completado su integración de extremo a extremo.
+
+El funcionamiento de LeafVision se basa en la interacción coordinada entre la aplicación de escritorio, el servidor de procesamiento y la base de datos. El flujo comienza cuando un usuario autenticado selecciona una imagen para realizar una identificación.
+
+En primer lugar, la aplicación Java comprueba que la imagen cumple los requisitos establecidos de formato y tamaño. Si la validación es satisfactoria, establece una conexión TCP con el servidor Python y transmite los datos de la imagen siguiendo el protocolo definido.
+
+Una vez recibida la solicitud, el servidor valida y prepara la imagen para ejecutar el modelo de visión artificial. Tras completar la inferencia, genera una respuesta JSON que contiene el resultado obtenido o la información del error correspondiente.
+
+Cuando la aplicación Java recibe la respuesta, interpreta su contenido y actúa en función del resultado:
+
+\begin{itemize}
+    \item \textbf{Identificación satisfactoria:} la aplicación presenta al usuario la especie identificada y almacena los datos del resultado en la tabla \texttt{analyses} de MySQL, asociados a su cuenta.
+
+    \item \textbf{Identificación no satisfactoria:} la aplicación informa al usuario de que no ha sido posible completar la identificación. Estos resultados no se almacenan en el historial.
+\end{itemize}
+
+Finalmente, una vez completado el intercambio de información, se cierra la conexión TCP entre la aplicación Java y el servidor Python.
+
+La Figura \ref{fig:secuencia_identificacion} representa esta secuencia de interacciones y muestra la participación de los distintos componentes durante el proceso de identificación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{img/secuencia_identificacion.png}
+    \caption{Diagrama de secuencia del proceso de identificación de especies vegetales.}
+    \label{fig:secuencia_identificacion}
+\end{figure}
+
+\subsection{Arquitectura de despliegue}
+\label{subsec:arquitectura-despliegue}
+
+LeafVision está diseñado para ejecutarse en un único equipo local. Los componentes que forman el sistema se ejecutan en el mismo ordenador, sin necesidad de distribuir los servicios entre diferentes máquinas ni depender de infraestructura externa para realizar las identificaciones.
+
+La arquitectura de despliegue está compuesta por tres elementos principales:
+
+\begin{itemize}
+    \item \textbf{Aplicación de escritorio (Java):} constituye el punto de entrada del sistema. Proporciona la interfaz gráfica y coordina las operaciones de usuario, la comunicación con el servidor de procesamiento y el acceso a la información persistente.
+
+    \item \textbf{Servidor de procesamiento (Python):} se ejecuta como un proceso independiente y proporciona los servicios de procesamiento de imágenes. Durante su inicialización carga en memoria el modelo de visión artificial almacenado en un archivo \texttt{.pth}, que permanece disponible para realizar las inferencias.
+
+    \item \textbf{Servicio de base de datos (MySQL):} proporciona el almacenamiento persistente de la información de usuarios e identificaciones. La aplicación Java accede a él mediante JDBC.
+\end{itemize}
+
+La comunicación entre la aplicación Java y el servidor Python se realiza mediante TCP, utilizando el protocolo definido para el intercambio de imágenes y respuestas JSON. Por otra parte, el acceso a MySQL se lleva a cabo mediante conexiones JDBC, cuyos parámetros se configuran a través de variables de entorno.
+
+El servidor Python y el servicio MySQL son independientes de la aplicación de escritorio. El código disponible no contempla que Java se encargue de iniciar o detener ninguno de estos servicios. Por tanto, ambos deben encontrarse disponibles cuando la aplicación necesite utilizarlos.
+
+La Figura \ref{fig:despliegue_leafvision} representa la distribución de los componentes del sistema en el equipo local y las relaciones de comunicación entre ellos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/despliegue_leafvision.png}
+    \caption{Diagrama UML de despliegue de LeafVision.}
+    \label{fig:despliegue_leafvision}
+\end{figure}
+
+\section{Entorno colaborativo y control de versiones}
+\label{sec:entorno-colaborativo}
+
+El desarrollo de LeafVision se ha llevado a cabo de forma colaborativa, utilizando Git como sistema de control de versiones y GitHub como plataforma para alojar el repositorio y coordinar el trabajo entre los integrantes del equipo.
+
+\subsection{Organización del repositorio}
+
+El código fuente del proyecto se centraliza en un repositorio común de GitHub. Para facilitar el desarrollo paralelo, el trabajo se ha dividido en cuatro módulos principales, cada uno asociado a una rama de funcionalidades:
+
+\begin{itemize}
+    \item \texttt{feature/ui}: desarrollo de la interfaz gráfica y experiencia de usuario.
+    \item \texttt{feature/persistence}: gestión de usuarios y persistencia de datos.
+    \item \texttt{feature/plant-classifier}: modelo de visión artificial y servidor de procesamiento en Python.
+    \item \texttt{feature/tcp-integration}: comunicación TCP e integración entre componentes.
+\end{itemize}
+
+Esta organización permite que los integrantes trabajen sobre funcionalidades diferenciadas, reduciendo las interferencias entre los cambios realizados en distintas partes del sistema.
+
+\subsection{Estrategia de ramas}
+
+Se ha seguido una estrategia de ramificación basada en GitFlow. El desarrollo de nuevas funcionalidades se realiza en ramas independientes, creadas a partir de la rama principal de desarrollo.
+
+Una vez completado el trabajo de una funcionalidad, los cambios se incorporan mediante una solicitud de integración (\textit{Pull Request}). Este mecanismo permite revisar las modificaciones antes de incorporarlas y facilita la detección de posibles conflictos.
+
+Asimismo, se utiliza la operación \texttt{rebase} para actualizar las ramas de funcionalidades con los cambios recientes de la rama de desarrollo, manteniendo un historial de trabajo más lineal.
+
+\subsection{Colaboración y gestión de cambios}
+
+La coordinación del equipo se apoya en el repositorio compartido y en la separación del trabajo por módulos. Cada integrante desarrolla sus cambios en la rama correspondiente y los incorpora al proyecto mediante el flujo de integración establecido.
+
+Los cambios se registran mediante \textit{commits}, que permiten identificar las modificaciones realizadas a lo largo del desarrollo. Antes de integrar una funcionalidad, las solicitudes de incorporación facilitan la revisión del código y la comprobación de su compatibilidad con el resto del proyecto.
+
+Además, se utiliza \texttt{pre-commit} para ejecutar comprobaciones automáticas sobre los cambios antes de registrarlos, contribuyendo a mantener unos criterios comunes de calidad y consistencia en el código fuente.
+
+\section{Planificación del proyecto}
+\label{sec:planificacion}
+
+La planificación inicial de LeafVision se estructuró en cuatro flujos de trabajo independientes, con el objetivo de facilitar el desarrollo paralelo de los distintos módulos y su posterior integración. Esta organización permitió distribuir las tareas en función de las responsabilidades de cada componente y establecer una secuencia progresiva de integración.
+
+\subsection{Organización del desarrollo}
+
+El desarrollo se dividió en los siguientes flujos de trabajo:
+
+\begin{itemize}
+    \item \textbf{F1 -- Interfaz gráfica y experiencia de usuario:} desarrollo de la aplicación de escritorio, incluyendo las vistas de autenticación, selección de imágenes, presentación de resultados e historial.
+
+    \item \textbf{F2 -- Gestión de usuarios y persistencia:} implementación del registro e inicio de sesión, diseño del esquema de MySQL y desarrollo de las operaciones de almacenamiento y consulta de identificaciones.
+
+    \item \textbf{F3 -- Modelo de visión artificial y servidor Python:} preparación del conjunto de datos, entrenamiento y evaluación del modelo, desarrollo del módulo de inferencia y creación del servidor de procesamiento.
+
+    \item \textbf{F4 -- Comunicación TCP e integración:} definición e implementación del protocolo de comunicación entre Java y Python, así como integración progresiva de los distintos módulos.
+\end{itemize}
+
+Cada flujo se desarrolló en una rama independiente del repositorio. Esta separación permitió avanzar sobre los distintos componentes sin necesidad de esperar a que el resto estuviera completamente implementado.
+
+\subsection{Hitos de integración}
+
+La planificación estableció seis hitos para coordinar el desarrollo y la integración del sistema:
+
+\begin{enumerate}
+    \item \textbf{Definición de contratos comunes:} establecer las estructuras de datos, el esquema de la base de datos y el protocolo de comunicación entre componentes.
+
+    \item \textbf{Desarrollo independiente:} implementar los módulos de interfaz, persistencia y procesamiento de imágenes, realizando las comprobaciones correspondientes a cada uno.
+
+    \item \textbf{Comunicación Java-Python:} integrar el cliente TCP con el servidor de procesamiento para permitir el envío de imágenes y la recepción de resultados.
+
+    \item \textbf{Integración de persistencia:} conectar los resultados de identificación con la base de datos MySQL, asociándolos al usuario correspondiente.
+
+    \item \textbf{Integración de la interfaz:} conectar las vistas de la aplicación con los servicios de persistencia y comunicación para completar el flujo de identificación.
+
+    \item \textbf{Validación del sistema:} comprobar el funcionamiento conjunto de los componentes y verificar el cumplimiento de los requisitos establecidos.
+\end{enumerate}
+
+Esta secuencia permite abordar primero las dependencias entre módulos y avanzar posteriormente hacia la validación del sistema completo.
+
+\subsection{Estado actual y desviaciones}
+
+En el momento de elaboración de esta memoria, los principales módulos cuentan con implementaciones independientes, aunque la integración completa del sistema todavía está pendiente.
+
+La interfaz gráfica dispone de las vistas principales y de los flujos de interacción previstos. Sin embargo, algunas operaciones continúan utilizando implementaciones simuladas para la autenticación, la persistencia y la clasificación. Asimismo, la captura de imágenes mediante cámara todavía no se encuentra integrada.
+
+El módulo de persistencia dispone del esquema de base de datos y de las clases Java necesarias para gestionar usuarios e identificaciones mediante JDBC. No obstante, queda pendiente verificar su integración con la aplicación y su funcionamiento completo sobre una instancia real de MySQL.
+
+Por su parte, el módulo de visión artificial dispone de un modelo entrenado, código de inferencia y un servidor Python capaz de recibir imágenes y devolver respuestas. También se dispone de resultados de evaluación del clasificador.
+
+Finalmente, se ha definido el protocolo TCP y se ha implementado su funcionamiento en el servidor Python. La integración completa con el cliente Java y con los módulos de interfaz y persistencia constituye una de las principales tareas pendientes.
+
+Por tanto, el desarrollo ha avanzado en paralelo sobre los cuatro flujos previstos, pero todavía es necesario completar su integración y realizar las pruebas de extremo a extremo para disponer de una versión funcional del sistema.
+
+\section{Riesgos técnicos y limitaciones}
+\label{sec:riesgos-limitaciones}
+
+El desarrollo de LeafVision presenta una serie de riesgos técnicos y limitaciones que deben tenerse en cuenta tanto durante su implementación como en la interpretación de sus resultados. Estos aspectos están relacionados principalmente con la integración de los componentes, las capacidades del modelo de visión artificial y las características del entorno de ejecución.
+
+\subsection{Riesgos técnicos}
+
+Uno de los principales riesgos del proyecto es la integración de los distintos módulos. Aunque la interfaz gráfica, la persistencia y el servidor de procesamiento disponen de implementaciones independientes, su funcionamiento conjunto todavía debe verificarse.
+
+En particular, existen varios aspectos que requieren atención:
+
+\begin{itemize}
+    \item \textbf{Integración entre componentes:} la comunicación entre Java y Python, así como la conexión de la interfaz con los servicios de persistencia, deben validarse conjuntamente para garantizar el correcto funcionamiento del flujo de identificación.
+
+    \item \textbf{Compatibilidad de los datos:} la estructura de las respuestas generadas por el servidor debe ser compatible con la información que espera recibir la aplicación Java. Actualmente, la respuesta del servidor no contiene todos los campos contemplados en la especificación inicial, por lo que será necesario completar su integración.
+
+    \item \textbf{Disponibilidad de los servicios:} el funcionamiento de la aplicación depende de que el servidor Python y la base de datos MySQL estén disponibles. Los errores de conexión o la interrupción de alguno de estos servicios pueden impedir la realización de identificaciones o el almacenamiento de resultados.
+
+    \item \textbf{Gestión de errores:} será necesario verificar el comportamiento del sistema ante imágenes inválidas, tiempos de espera agotados, desconexiones y errores durante las operaciones de persistencia.
+\end{itemize}
+
+La realización de pruebas de integración y de extremo a extremo será fundamental para detectar y resolver estos problemas antes de considerar finalizado el sistema.
+
+\subsection{Limitaciones del modelo de visión artificial}
+
+El modelo de clasificación presenta limitaciones relacionadas con el conjunto de datos utilizado y con la naturaleza del problema de identificación.
+
+En primer lugar, el clasificador está entrenado para reconocer únicamente las 48 clases de especies vegetales incluidas en el conjunto de datos de entrenamiento. Por tanto, no puede garantizar la identificación de especies que no estén representadas en dicho conjunto.
+
+Además, el sistema está diseñado para procesar imágenes que contengan una única planta. La presencia de varias especies en una misma imagen queda fuera del alcance del modelo actual.
+
+Por otra parte, el clasificador utiliza un umbral de confianza del 70\,\% para determinar si una predicción puede considerarse aceptable. Cuando la confianza no alcanza este valor, el sistema devuelve una identificación fallida. No obstante, la confianza representa una estimación del modelo y no constituye una garantía de que la clasificación sea correcta. Por este motivo, incluso las predicciones aceptadas pueden contener errores.
+
+\subsection{Limitaciones del sistema}
+
+El diseño actual de LeafVision presenta también algunas restricciones funcionales y tecnológicas:
+
+\begin{itemize}
+    \item \textbf{Despliegue local:} la aplicación está concebida para ejecutarse en un único equipo, donde se alojan la interfaz Java, el servidor Python y la base de datos MySQL. No se contempla actualmente un despliegue distribuido o el acceso remoto al servicio.
+
+    \item \textbf{Seguridad de las comunicaciones:} el protocolo TCP definido no incorpora cifrado de transporte. Esta decisión responde al alcance inicial del proyecto y a su ejecución en un entorno local, pero limita su idoneidad para entornos de red no confiables.
+
+    \item \textbf{Captura mediante cámara:} aunque esta funcionalidad está contemplada en los requisitos y en el diseño de la interfaz, todavía no se encuentra integrada en la implementación actual. Por el momento, la entrada de imágenes se realiza mediante la selección de archivos.
+
+    \item \textbf{Validación global:} todavía no se ha completado la integración de todos los componentes ni la ejecución de pruebas de extremo a extremo. Por tanto, no es posible considerar verificado el funcionamiento completo del sistema.
+\end{itemize}
+
+Estas limitaciones delimitan el alcance de la versión actual y permiten identificar posibles líneas de mejora para futuras iteraciones del proyecto.
+
+\section{Conclusiones y trabajo pendiente}
+\label{sec:conclusiones}
+
+\subsection{Conclusiones}
+
+El proyecto LeafVision ha abordado el desarrollo de una aplicación de escritorio orientada a la identificación de especies vegetales mediante técnicas de visión artificial. La solución propuesta combina una interfaz gráfica desarrollada en Java, un servidor de procesamiento implementado en Python y una base de datos MySQL para la gestión de usuarios y la persistencia de los resultados.
+
+Durante el desarrollo se han implementado los principales componentes previstos en la arquitectura. La aplicación Java dispone de las vistas necesarias para la interacción con el usuario, mientras que el módulo de persistencia incorpora el esquema de base de datos y las operaciones necesarias para gestionar cuentas e identificaciones. Por su parte, se ha desarrollado un clasificador basado en MobileNetV3 Small, junto con un servidor Python encargado de recibir las imágenes y ejecutar la inferencia.
+
+Los resultados experimentales del modelo muestran un rendimiento satisfactorio sobre el conjunto de prueba, compuesto por 663 imágenes. Se ha obtenido una exactitud del 93,51\,\% y una puntuación F1 macro del 93,31\,\%, lo que demuestra la capacidad del modelo para reconocer las especies incluidas en las 48 clases consideradas.
+
+No obstante, el estado actual del proyecto todavía no permite considerar el sistema como una solución completamente funcional. Aunque los principales módulos disponen de implementaciones independientes, su integración no se ha completado y todavía no se ha validado el funcionamiento conjunto de todos los componentes.
+
+En conjunto, el trabajo realizado proporciona una base técnica sobre la que completar la aplicación LeafVision, habiendo abordado tanto el desarrollo de sus componentes software como el entrenamiento y la evaluación del modelo de visión artificial.
+
+\subsection{Trabajo pendiente}
+
+Para completar el desarrollo de LeafVision será necesario abordar las siguientes tareas:
+
+\begin{itemize}
+    \item \textbf{Integración de la comunicación TCP:} completar el desarrollo del cliente Java e integrarlo con el servidor Python, permitiendo el envío de imágenes y la recepción de los resultados de identificación.
+
+    \item \textbf{Integración de la persistencia:} conectar las operaciones de registro, autenticación e historial de la interfaz gráfica con los servicios de persistencia implementados mediante JDBC y MySQL.
+
+    \item \textbf{Unificación del formato de respuesta:} completar el contrato de comunicación para que el servidor proporcione toda la información necesaria para presentar los resultados y almacenarlos correctamente.
+
+    \item \textbf{Captura de imágenes mediante cámara:} implementar la funcionalidad de adquisición de imágenes desde una cámara, actualmente contemplada en el diseño de la interfaz, pero todavía no integrada.
+
+    \item \textbf{Pruebas de integración y validación:} verificar el funcionamiento conjunto de los componentes, comprobar los distintos escenarios de error y evaluar el cumplimiento de los requisitos funcionales y no funcionales.
+
+    \item \textbf{Evaluación del rendimiento:} realizar pruebas para medir los tiempos de respuesta del sistema completo y comprobar si se alcanza el objetivo establecido de menos de cinco segundos por identificación.
+\end{itemize}
+
+La finalización de estas tareas permitirá disponer de una versión integrada de LeafVision y evaluar su comportamiento en condiciones de funcionamiento completas.
+
+\end{document}
